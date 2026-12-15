@@ -64,7 +64,7 @@ export default function WirelessExplorer() {
     <div
       style={{
         marginTop: isFullscreen ? "0px" : "15px",
-        border: isFullscreen ? "none" : "1px solid #333",
+        border: isFullscreen ? "none" : "1px solid var(--border-color)",
         borderRadius: isFullscreen ? "0px" : "12px",
         overflow: "hidden",
         backgroundColor: "var(--bg-color)",
@@ -93,7 +93,7 @@ export default function WirelessExplorer() {
       <div
         style={{
           display: "flex",
-          borderBottom: "1px solid #333",
+          borderBottom: "1px solid var(--border-color)",
           backgroundColor: "var(--card-bg)",
           justifyContent: "space-between",
           alignItems: "center",
@@ -123,7 +123,7 @@ export default function WirelessExplorer() {
             display: "flex",
             alignItems: "center",
             gap: "6px",
-            borderLeft: "1px solid #333",
+            borderLeft: "1px solid var(--border-color)",
             alignSelf: "stretch",
           }}
         >
@@ -172,7 +172,7 @@ export default function WirelessExplorer() {
               style={{
                 padding: "6px 14px",
                 borderRadius: "20px",
-                border: "1px solid #333",
+                border: "1px solid var(--border-color)",
                 backgroundColor:
                   activeFilter === btn.id ? "var(--node-blue)" : "var(--card-bg)",
                 color: activeFilter === btn.id ? "#fff" : "var(--text-muted)",
@@ -194,7 +194,7 @@ export default function WirelessExplorer() {
             height: isFullscreen ? "calc(100vh - 350px)" : "680px",
             backgroundColor: "var(--bg-color)",
             borderRadius: "8px",
-            border: "1px solid #333",
+            border: "1px solid var(--border-color)",
             overflow: "hidden",
             ...(isFullscreen ? { flex: 1, minHeight: "250px" } : {}),
           }}
@@ -217,7 +217,7 @@ export default function WirelessExplorer() {
                 width: "32px",
                 height: "32px",
                 borderRadius: "6px",
-                border: "1px solid #30363d",
+                border: "1px solid var(--border-color)",
                 backgroundColor: "var(--card-bg)",
                 color: "var(--text-main)",
                 cursor: "pointer",
@@ -233,7 +233,7 @@ export default function WirelessExplorer() {
                 width: "32px",
                 height: "32px",
                 borderRadius: "6px",
-                border: "1px solid #30363d",
+                border: "1px solid var(--border-color)",
                 backgroundColor: "var(--card-bg)",
                 color: "var(--text-main)",
                 cursor: "pointer",
@@ -249,7 +249,7 @@ export default function WirelessExplorer() {
                 width: "45px",
                 height: "26px",
                 borderRadius: "4px",
-                border: "1px solid #30363d",
+                border: "1px solid var(--border-color)",
                 backgroundColor: "var(--card-bg)",
                 color: "var(--text-main)",
                 cursor: "pointer",
@@ -389,7 +389,18 @@ export default function WirelessExplorer() {
 
               {/* Main Enclosures / VM Container Boxes */}
               {/* WLC VM Box */}
-              <g style={{ opacity: getOpacity("device", "wlc"), transition: "opacity 0.3s" }}>
+              <g
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[4]);
+                }}
+                style={{
+                  cursor: "pointer",
+                  opacity: getOpacity("device", "wlc"),
+                  transition: "opacity 0.3s",
+                }}
+                className="interactive-node"
+              >
                 <rect
                   x="66"
                   y="556"
@@ -397,8 +408,12 @@ export default function WirelessExplorer() {
                   height="391"
                   rx="8"
                   fill="var(--card-bg)"
-                  stroke="#2979ff"
-                  strokeWidth="2.5"
+                  stroke={
+                    selectedDevice?.id === "wlc"
+                      ? "var(--text-main)"
+                      : "var(--node-blue)"
+                  }
+                  strokeWidth={selectedDevice?.id === "wlc" ? 3.5 : 2.5}
                 />
                 <text
                   x="230.5"
@@ -420,7 +435,7 @@ export default function WirelessExplorer() {
                     height="54"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#2979ff"
+                    stroke="var(--node-blue)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -442,7 +457,7 @@ export default function WirelessExplorer() {
                     cy="840"
                     r="70"
                     fill="var(--bg-color)"
-                    stroke="#2979ff"
+                    stroke="var(--node-blue)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -459,7 +474,18 @@ export default function WirelessExplorer() {
               </g>
 
               {/* FreeRADIUS LXC Container Box */}
-              <g style={{ opacity: getOpacity("device", "radius"), transition: "opacity 0.3s" }}>
+              <g
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[5]);
+                }}
+                style={{
+                  cursor: "pointer",
+                  opacity: getOpacity("device", "radius"),
+                  transition: "opacity 0.3s",
+                }}
+                className="interactive-node"
+              >
                 <rect
                   x="414"
                   y="733"
@@ -467,8 +493,12 @@ export default function WirelessExplorer() {
                   height="500"
                   rx="8"
                   fill="var(--card-bg)"
-                  stroke="#1de9b6"
-                  strokeWidth="2.5"
+                  stroke={
+                    selectedDevice?.id === "radius"
+                      ? "var(--text-main)"
+                      : "var(--node-teal)"
+                  }
+                  strokeWidth={selectedDevice?.id === "radius" ? 3.5 : 2.5}
                 />
                 <text
                   x="574.5"
@@ -490,7 +520,7 @@ export default function WirelessExplorer() {
                     height="54"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#1de9b6"
+                    stroke="var(--node-teal)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -512,7 +542,7 @@ export default function WirelessExplorer() {
                     cy="1127.5"
                     r="70"
                     fill="var(--bg-color)"
-                    stroke="#1de9b6"
+                    stroke="var(--node-teal)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -529,7 +559,18 @@ export default function WirelessExplorer() {
               </g>
 
               {/* OPNsense VM Box */}
-              <g style={{ opacity: getOpacity("device", "opnsense"), transition: "opacity 0.3s" }}>
+              <g
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[6]);
+                }}
+                style={{
+                  cursor: "pointer",
+                  opacity: getOpacity("device", "opnsense"),
+                  transition: "opacity 0.3s",
+                }}
+                className="interactive-node"
+              >
                 <rect
                   x="756"
                   y="733"
@@ -537,8 +578,12 @@ export default function WirelessExplorer() {
                   height="500"
                   rx="8"
                   fill="var(--card-bg)"
-                  stroke="#ff1744"
-                  strokeWidth="2.5"
+                  stroke={
+                    selectedDevice?.id === "opnsense"
+                      ? "var(--text-main)"
+                      : "var(--node-red)"
+                  }
+                  strokeWidth={selectedDevice?.id === "opnsense" ? 3.5 : 2.5}
                 />
                 <text
                   x="993.5"
@@ -560,7 +605,7 @@ export default function WirelessExplorer() {
                     height="54"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#ff1744"
+                    stroke="var(--node-red)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -584,7 +629,7 @@ export default function WirelessExplorer() {
                     height="54"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#ff1744"
+                    stroke="var(--node-red)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -606,7 +651,7 @@ export default function WirelessExplorer() {
                     cy="1126.5"
                     r="48"
                     fill="var(--bg-color)"
-                    stroke="#ff1744"
+                    stroke="var(--node-red)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -630,7 +675,7 @@ export default function WirelessExplorer() {
                     height="63"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#ff1744"
+                    stroke="var(--node-red)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -693,7 +738,10 @@ export default function WirelessExplorer() {
               {/* Devices clickable interactive layers */}
               {/* Client Device Node */}
               <g
-                onClick={() => setSelectedDevice(wirelessDevices[0])}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[0]);
+                }}
                 style={{
                   cursor: "pointer",
                   opacity: getOpacity("device", "client"),
@@ -706,7 +754,11 @@ export default function WirelessExplorer() {
                   cy="74.5"
                   r="54.5"
                   fill="var(--card-bg)"
-                  stroke={selectedDevice?.id === "client" ? "var(--text-main)" : "#a07cf8"}
+                  stroke={
+                    selectedDevice?.id === "client"
+                      ? "var(--text-main)"
+                      : "var(--node-purple)"
+                  }
                   strokeWidth={selectedDevice?.id === "client" ? 3.5 : 2.5}
                 />
                 <text
@@ -723,7 +775,10 @@ export default function WirelessExplorer() {
 
               {/* Cisco Access Point Node */}
               <g
-                onClick={() => setSelectedDevice(wirelessDevices[1])}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[1]);
+                }}
                 style={{
                   cursor: "pointer",
                   opacity: getOpacity("device", "ap"),
@@ -738,7 +793,11 @@ export default function WirelessExplorer() {
                   height="54"
                   rx="6"
                   fill="var(--card-bg)"
-                  stroke={selectedDevice?.id === "ap" ? "var(--text-main)" : "#00e5ff"}
+                  stroke={
+                    selectedDevice?.id === "ap"
+                      ? "var(--text-main)"
+                      : "var(--node-cyan)"
+                  }
                   strokeWidth={selectedDevice?.id === "ap" ? 3.5 : 2.5}
                 />
                 <text
@@ -755,7 +814,10 @@ export default function WirelessExplorer() {
 
               {/* Physical Switch Node */}
               <g
-                onClick={() => setSelectedDevice(wirelessDevices[2])}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[2]);
+                }}
                 style={{
                   cursor: "pointer",
                   opacity: getOpacity("device", "switch"),
@@ -770,7 +832,11 @@ export default function WirelessExplorer() {
                   height="54"
                   rx="6"
                   fill="var(--card-bg)"
-                  stroke={selectedDevice?.id === "switch" ? "var(--text-main)" : "#00b0ff"}
+                  stroke={
+                    selectedDevice?.id === "switch"
+                      ? "var(--text-main)"
+                      : "var(--node-sky)"
+                  }
                   strokeWidth={selectedDevice?.id === "switch" ? 3.5 : 2.5}
                 />
                 <text
@@ -787,7 +853,10 @@ export default function WirelessExplorer() {
 
               {/* Cyberswitch Node */}
               <g
-                onClick={() => setSelectedDevice(wirelessDevices[3])}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[3]);
+                }}
                 style={{
                   cursor: "pointer",
                   opacity: getOpacity("device", "cyberswitch"),
@@ -803,7 +872,9 @@ export default function WirelessExplorer() {
                   rx="6"
                   fill="var(--card-bg)"
                   stroke={
-                    selectedDevice?.id === "cyberswitch" ? "var(--text-main)" : "#ffab40"
+                    selectedDevice?.id === "cyberswitch"
+                      ? "var(--text-main)"
+                      : "var(--node-orange)"
                   }
                   strokeWidth={selectedDevice?.id === "cyberswitch" ? 3.5 : 2.5}
                 />
@@ -839,7 +910,7 @@ export default function WirelessExplorer() {
             padding: "16px",
             backgroundColor: "var(--bg-color)",
             borderRadius: "8px",
-            border: "1px solid #333",
+            border: "1px solid var(--border-color)",
             display: "flex",
             flexDirection: "column",
             gap: "12px",
@@ -934,7 +1005,7 @@ export default function WirelessExplorer() {
                         key={i}
                         style={{
                           backgroundColor: "var(--bg-color)",
-                          border: "1px solid #21262d",
+                          border: "1px solid var(--border-color)",
                           padding: "8px 12px",
                           borderRadius: "6px",
                           fontSize: "0.8rem",
