@@ -25,6 +25,11 @@
   will-change: transform;
 }
 
+[data-theme="dark"] .bg-blob {
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+
 /* Washed-out pastel light blue (matching the enterprise network/wireless project accents) */
 .blob-blue {
   width: 75vw;
@@ -127,5 +132,11 @@
   }
   100% {
     transform: translate(-40px, 40px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-blob {
+    animation: none;
   }
 }
