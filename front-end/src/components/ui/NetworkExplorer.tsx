@@ -66,7 +66,7 @@ export default function NetworkExplorer() {
         paddingRight: "0px",
         paddingBottom: "0px",
         paddingLeft: "0px",
-        border: isFullscreen ? "none" : "1px solid #333",
+        border: isFullscreen ? "none" : "1px solid var(--border-color)",
         borderRadius: isFullscreen ? "0px" : "12px",
         overflow: "hidden",
         backgroundColor: "var(--bg-color)",
@@ -92,7 +92,7 @@ export default function NetworkExplorer() {
       <div
         style={{
           display: "flex",
-          borderBottom: "1px solid #333",
+          borderBottom: "1px solid var(--border-color)",
           backgroundColor: "var(--card-bg)",
           justifyContent: "space-between",
           alignItems: "center",
@@ -129,7 +129,7 @@ export default function NetworkExplorer() {
               flex: 1,
               padding: "12px",
               border: "none",
-              borderLeft: "1px solid #333",
+              borderLeft: "1px solid var(--border-color)",
               cursor: "pointer",
               backgroundColor:
                 selectedLab === "7-9" ? "var(--bg-color)" : "transparent",
@@ -153,7 +153,7 @@ export default function NetworkExplorer() {
             display: "flex",
             alignItems: "center",
             gap: "6px",
-            borderLeft: "1px solid #333",
+            borderLeft: "1px solid var(--border-color)",
             alignSelf: "stretch",
           }}
         >
@@ -191,7 +191,7 @@ export default function NetworkExplorer() {
               style={{
                 padding: "6px 14px",
                 borderRadius: "20px",
-                border: "1px solid #333",
+                border: "1px solid var(--border-color)",
                 backgroundColor:
                   activeProtocol === proto ? "var(--node-blue)" : "var(--card-bg)",
                 color: activeProtocol === proto ? "#fff" : "var(--text-muted)",
@@ -212,7 +212,7 @@ export default function NetworkExplorer() {
                 textAlign: "center",
                 marginBottom: "15px",
                 fontSize: "0.85rem",
-                color: "#8ab4f8",
+                color: "var(--node-blue)",
                 animation: "fadeIn 0.3s ease",
               }}
             >
@@ -230,7 +230,7 @@ export default function NetworkExplorer() {
             height: isFullscreen ? "calc(100vh - 350px)" : "500px",
             backgroundColor: "var(--bg-color)",
             borderRadius: "8px",
-            border: "1px solid #333",
+            border: "1px solid var(--border-color)",
             overflow: "hidden",
             ...(isFullscreen ? { flex: 1, minHeight: "250px" } : {}),
           }}
@@ -253,7 +253,7 @@ export default function NetworkExplorer() {
                 width: "30px",
                 height: "30px",
                 borderRadius: "4px",
-                border: "1px solid #30363d",
+                border: "1px solid var(--border-color)",
                 backgroundColor: "var(--card-bg)",
                 color: "var(--text-main)",
                 cursor: "pointer",
@@ -269,7 +269,7 @@ export default function NetworkExplorer() {
                 width: "30px",
                 height: "30px",
                 borderRadius: "4px",
-                border: "1px solid #30363d",
+                border: "1px solid var(--border-color)",
                 backgroundColor: "var(--card-bg)",
                 color: "var(--text-main)",
                 cursor: "pointer",
@@ -285,7 +285,7 @@ export default function NetworkExplorer() {
                 width: "45px",
                 height: "25px",
                 borderRadius: "4px",
-                border: "1px solid #30363d",
+                border: "1px solid var(--border-color)",
                 backgroundColor: "var(--card-bg)",
                 color: "var(--text-main)",
                 cursor: "pointer",
@@ -329,7 +329,7 @@ export default function NetworkExplorer() {
                     height="210"
                     rx="8"
                     fill="none"
-                    stroke="#00e5ff"
+                    stroke="var(--node-cyan)"
                     strokeWidth="1.5"
                     strokeDasharray="6,6"
                     style={{
@@ -346,7 +346,7 @@ export default function NetworkExplorer() {
                   <text
                     x="500"
                     y="150"
-                    fill="#00e5ff"
+                    fill="var(--node-cyan)"
                     textAnchor="middle"
                     style={{
                       fontSize: "11px",
@@ -373,7 +373,7 @@ export default function NetworkExplorer() {
                     height="140"
                     rx="6"
                     fill="none"
-                    stroke="#a07cf8"
+                    stroke="var(--node-purple)"
                     strokeWidth="1.5"
                     strokeDasharray="4,4"
                     style={{
@@ -390,7 +390,7 @@ export default function NetworkExplorer() {
                   <text
                     x="300"
                     y="198"
-                    fill="#a07cf8"
+                    fill="var(--node-purple)"
                     textAnchor="middle"
                     style={{
                       fontSize: "10px",
@@ -416,7 +416,7 @@ export default function NetworkExplorer() {
                     height="140"
                     rx="6"
                     fill="none"
-                    stroke="#a07cf8"
+                    stroke="var(--node-purple)"
                     strokeWidth="1.5"
                     strokeDasharray="4,4"
                     style={{
@@ -433,7 +433,7 @@ export default function NetworkExplorer() {
                   <text
                     x="700"
                     y="198"
-                    fill="#a07cf8"
+                    fill="var(--node-purple)"
                     textAnchor="middle"
                     style={{
                       fontSize: "10px",
@@ -455,7 +455,7 @@ export default function NetworkExplorer() {
                   <text
                     x="500"
                     y="70"
-                    fill="#ff1744"
+                    fill="var(--node-red)"
                     textAnchor="middle"
                     style={{
                       fontSize: "11px",
@@ -474,7 +474,7 @@ export default function NetworkExplorer() {
                   <text
                     x="100"
                     y="315"
-                    fill="#888"
+                    fill="var(--text-muted)"
                     textAnchor="middle"
                     style={{
                       fontSize: "11px",
@@ -492,7 +492,7 @@ export default function NetworkExplorer() {
                   <text
                     x="900"
                     y="315"
-                    fill="#888"
+                    fill="var(--text-muted)"
                     textAnchor="middle"
                     style={{
                       fontSize: "11px",
@@ -616,18 +616,18 @@ export default function NetworkExplorer() {
               marginTop: "15px",
               textAlign: "center",
               fontSize: "0.85rem",
-              color: "#aaa",
-              borderTop: "1px solid #222",
+              color: "var(--text-muted)",
+              borderTop: "1px solid var(--border-color)",
               paddingTop: "12px",
               lineHeight: "1.6",
             }}
           >
             <div>
-              <span style={{ color: "#a07cf8", fontWeight: "bold" }}>
+              <span style={{ color: "var(--node-purple)", fontWeight: "bold" }}>
                 Tunnel0 source
               </span>{" "}
               = local loopback (reachable via L3VPN) &middot;{" "}
-              <span style={{ color: "#a07cf8", fontWeight: "bold" }}>
+              <span style={{ color: "var(--node-purple)", fontWeight: "bold" }}>
                 destination
               </span>{" "}
               = remote loopback
@@ -636,11 +636,11 @@ export default function NetworkExplorer() {
               style={{ marginTop: "4px", fontSize: "0.8rem", color: "var(--text-main)" }}
             >
               L3VPN provides{" "}
-              <span style={{ color: "#00e5ff", fontWeight: "600" }}>
+              <span style={{ color: "var(--node-cyan)", fontWeight: "600" }}>
                 reachability
               </span>{" "}
               &middot; IPsec provides{" "}
-              <span style={{ color: "#ff1744", fontWeight: "600" }}>
+              <span style={{ color: "var(--node-red)", fontWeight: "600" }}>
                 encryption
               </span>
             </div>
@@ -654,7 +654,7 @@ export default function NetworkExplorer() {
             padding: "20px",
             backgroundColor: "var(--card-bg)",
             borderRadius: "8px",
-            border: "1px solid #333",
+            border: "1px solid var(--border-color)",
             minHeight: "150px",
             ...(isFullscreen
               ? {
@@ -672,7 +672,7 @@ export default function NetworkExplorer() {
                   justifyContent: "space-between",
                   alignItems: "center",
                   marginBottom: "15px",
-                  borderBottom: "1px solid #333",
+                  borderBottom: "1px solid var(--border-color)",
                   paddingBottom: "10px",
                 }}
               >
@@ -739,7 +739,7 @@ export default function NetworkExplorer() {
                           padding: "8px",
                           borderRadius: "4px",
                           fontSize: "0.85rem",
-                          border: "1px solid #333",
+                          border: "1px solid var(--border-color)",
                         }}
                       >
                         <div
@@ -751,12 +751,19 @@ export default function NetworkExplorer() {
                           <span style={{ fontWeight: "bold" }}>
                             {intf.name}
                           </span>
-                          <span style={{ color: "#00e5ff" }}>{intf.ip}</span>
+                          <span
+                            style={{
+                              color: "var(--node-cyan)",
+                              fontFamily: "var(--font-mono), monospace",
+                            }}
+                          >
+                            {intf.ip}
+                          </span>
                         </div>
                         <div
                           style={{
                             fontSize: "0.75rem",
-                            color: "#666",
+                            color: "var(--text-muted)",
                             marginTop: "4px",
                           }}
                         >
@@ -808,7 +815,7 @@ export default function NetworkExplorer() {
                 alignItems: "center",
                 justifyContent: "center",
                 height: "100%",
-                color: "#666",
+                color: "var(--text-muted)",
                 textAlign: "center",
               }}
             >
