@@ -20,7 +20,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 80,
     width: 150,
     height: 50,
-    color: "#a07cf8",
+    color: "var(--node-purple)",
     details:
       "Git repository containing the source code for the Next.js frontend, Spring Boot backend, database configurations, and OKD deployment manifests. Pushing to the main branch targets staging, while pushing git tags targets production.",
     commandsOrCode: [
@@ -40,7 +40,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 220,
     width: 150,
     height: 60,
-    color: "#00e5ff",
+    color: "var(--node-cyan)",
     details:
       "Runs the automated CI/CD pipeline. The CI steps compile the Java/React code and run tests. If tests pass, a Docker image is built and pushed to the GitHub Container Registry (GHCR). A main branch push deploys to the OKD Staging namespace, while a version tag push (v*) deploys to the OKD Production namespace.",
     commandsOrCode: [
@@ -76,7 +76,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 400,
     width: 150,
     height: 60,
-    color: "#ffab40",
+    color: "var(--node-orange)",
     details:
       "Physical firetruck robot featuring flame phototransistors to determine fire direction and a water sensor in the tank. Streams sensor data over WebSockets (STOMP protocol) in real time. Authenticates using a security token and X-Device-ID in headers, and transmits heartbeats to prove it is alive (marked offline if inactive for 30s).",
     commandsOrCode: [
@@ -99,7 +99,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 100,
     width: 110,
     height: 40,
-    color: "#00e5ff",
+    color: "var(--node-cyan)",
     details:
       "Staging ingress route in OKD. An Ingress acts as the entry point (reverse proxy) for external traffic entering the cluster. It routes client web requests and ESP32 WebSocket connections to the staging frontend and backend pods.",
     commandsOrCode: [
@@ -119,7 +119,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 180,
     width: 110,
     height: 40,
-    color: "#a07cf8",
+    color: "var(--node-purple)",
     details:
       "Staging Next.js application container pod serving the dashboard layout, letting users view live metrics and logs. Utilizes the custom useWebSocket.ts hook to stay persistently connected to the backend.",
     commandsOrCode: ["environment: STAGING", "replicas: 1"],
@@ -132,7 +132,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 100,
     width: 110,
     height: 40,
-    color: "#00b0ff",
+    color: "var(--node-sky)",
     details:
       "Staging Spring Boot backend pod. Receives WebSocket STOMP streams from the firetruck, processes the metrics, stores data in the staging database, and pushes updates directly to the staging frontend client. API versioning starts with /v1/.",
     commandsOrCode: [
@@ -149,7 +149,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 100,
     width: 110,
     height: 40,
-    color: "#1de9b6",
+    color: "var(--node-teal)",
     details:
       "Staging database storing test run records. Automatically managed and migrated by Flyway upon backend startup.",
     commandsOrCode: ["database: postgresql-staging", "migrations: flyway"],
@@ -162,7 +162,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 300,
     width: 110,
     height: 40,
-    color: "#ff1744",
+    color: "var(--node-red)",
     details:
       "Production ingress route in OKD. Exposes the cluster to external internet traffic, providing secure TLS termination and routing live web dashboard requests and ESP32 WebSocket streams to the production frontend and backend pods.",
     commandsOrCode: [
@@ -184,7 +184,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 380,
     width: 110,
     height: 40,
-    color: "#a07cf8",
+    color: "var(--node-purple)",
     details:
       "Production Next.js application frontend. Subscribes to the production backend STOMP topic using useWebSocket.ts to display live system status and historical telemetry logs.",
     commandsOrCode: [
@@ -201,7 +201,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 300,
     width: 110,
     height: 40,
-    color: "#00b0ff",
+    color: "var(--node-sky)",
     details:
       "Production Spring Boot application pod. Integrates the STOMP WebSocket endpoint. Receives live telemetry from the ESP32 firetruck, persists logs to the PostgreSQL production database, and pushes real-time updates directly to the frontend clients.",
     commandsOrCode: [
@@ -221,7 +221,7 @@ export const infrastructureNodes: NodeInfo[] = [
     y: 300,
     width: 110,
     height: 40,
-    color: "#1de9b6",
+    color: "var(--node-teal)",
     details:
       "Production PostgreSQL database storing the official telemetry data history, flame sensor logs, and water levels. Automatically managed and migrated by Flyway upon backend startup.",
     commandsOrCode: ["database: postgresql", "migrations: flyway"],

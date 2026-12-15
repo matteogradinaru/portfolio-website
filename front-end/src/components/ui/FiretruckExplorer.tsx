@@ -33,7 +33,7 @@ export default function FiretruckExplorer() {
         paddingRight: "0px",
         paddingBottom: "0px",
         paddingLeft: "0px",
-        border: isFullscreen ? "none" : "1px solid #333",
+        border: isFullscreen ? "none" : "1px solid var(--border-color)",
         borderRadius: isFullscreen ? "0px" : "12px",
         overflow: "hidden",
         backgroundColor: "var(--bg-color)",
@@ -58,7 +58,7 @@ export default function FiretruckExplorer() {
       <div
         style={{
           display: "flex",
-          borderBottom: "1px solid #333",
+          borderBottom: "1px solid var(--border-color)",
           backgroundColor: "var(--card-bg)",
           justifyContent: "space-between",
           alignItems: "center",
@@ -88,7 +88,7 @@ export default function FiretruckExplorer() {
             display: "flex",
             alignItems: "center",
             gap: "6px",
-            borderLeft: "1px solid #333",
+            borderLeft: "1px solid var(--border-color)",
             alignSelf: "stretch",
           }}
         >
@@ -116,7 +116,7 @@ export default function FiretruckExplorer() {
             height: isFullscreen ? "calc(100vh - 350px)" : "480px",
             backgroundColor: "var(--bg-color)",
             borderRadius: "8px",
-            border: "1px solid #333",
+            border: "1px solid var(--border-color)",
             overflow: "hidden",
             ...(isFullscreen ? { flex: 1, minHeight: "250px" } : {}),
           }}
@@ -139,7 +139,7 @@ export default function FiretruckExplorer() {
                 width: "30px",
                 height: "30px",
                 borderRadius: "4px",
-                border: "1px solid #30363d",
+                border: "1px solid var(--border-color)",
                 backgroundColor: "var(--card-bg)",
                 color: "var(--text-main)",
                 cursor: "pointer",
@@ -155,7 +155,7 @@ export default function FiretruckExplorer() {
                 width: "30px",
                 height: "30px",
                 borderRadius: "4px",
-                border: "1px solid #30363d",
+                border: "1px solid var(--border-color)",
                 backgroundColor: "var(--card-bg)",
                 color: "var(--text-main)",
                 cursor: "pointer",
@@ -171,7 +171,7 @@ export default function FiretruckExplorer() {
                 width: "45px",
                 height: "25px",
                 borderRadius: "4px",
-                border: "1px solid #30363d",
+                border: "1px solid var(--border-color)",
                 backgroundColor: "var(--card-bg)",
                 color: "var(--text-main)",
                 cursor: "pointer",
@@ -239,13 +239,13 @@ export default function FiretruckExplorer() {
                 height="170"
                 rx="6"
                 fill="none"
-                stroke="#555"
+                stroke="var(--border-color)"
                 strokeWidth="1.5"
               />
               <text
                 x="515"
                 y="52"
-                fill="#00e5ff"
+                fill="var(--node-cyan)"
                 textAnchor="start"
                 style={{ fontSize: "10.5px", fontWeight: "bold" }}
               >
@@ -260,14 +260,14 @@ export default function FiretruckExplorer() {
                 height="170"
                 rx="6"
                 fill="none"
-                stroke="#ff1744"
+                stroke="var(--node-red)"
                 strokeWidth="1.5"
                 style={{ opacity: 0.7 }}
               />
               <text
                 x="515"
                 y="252"
-                fill="#ff5252"
+                fill="var(--node-red)"
                 textAnchor="start"
                 style={{ fontSize: "10.5px", fontWeight: "bold" }}
               >
@@ -278,7 +278,7 @@ export default function FiretruckExplorer() {
               <path
                 d="M 100 105 L 100 190"
                 fill="none"
-                stroke="#8b949e"
+                stroke="var(--text-muted)"
                 strokeWidth="2"
                 strokeDasharray="3,3"
               />
@@ -287,13 +287,13 @@ export default function FiretruckExplorer() {
               <path
                 d="M 175 210 Q 330 180 515 110"
                 fill="none"
-                stroke="#00e5ff"
+                stroke="var(--node-cyan)"
                 strokeWidth="2"
               />
               <text
                 x="210"
                 y="145"
-                fill="#00e5ff"
+                fill="var(--node-cyan)"
                 style={{ fontSize: "11px", fontWeight: "bold" }}
               >
                 Push main {"=>"} Deploy Staging
@@ -303,13 +303,13 @@ export default function FiretruckExplorer() {
               <path
                 d="M 175 230 Q 330 280 515 310"
                 fill="none"
-                stroke="#ff1744"
+                stroke="var(--node-red)"
                 strokeWidth="2"
               />
               <text
                 x="210"
                 y="235"
-                fill="#ff5252"
+                fill="var(--node-red)"
                 style={{ fontSize: "11px", fontWeight: "bold" }}
               >
                 Push tag v* {"=>"} Deploy Production
@@ -320,7 +320,7 @@ export default function FiretruckExplorer() {
               <path
                 d="M 175 390 Q 400 320 515 100"
                 fill="none"
-                stroke="#00b0ff"
+                stroke="var(--node-sky)"
                 strokeWidth="1.5"
                 strokeDasharray="3,3"
               />
@@ -328,13 +328,13 @@ export default function FiretruckExplorer() {
               <path
                 d="M 175 410 Q 330 360 515 300"
                 fill="none"
-                stroke="#00b0ff"
+                stroke="var(--node-sky)"
                 strokeWidth="2"
               />
               <text
                 x="300"
                 y="385"
-                fill="#00e5ff"
+                fill="var(--node-cyan)"
                 style={{ fontSize: "11px", fontWeight: "bold" }}
               >
                 WebSocket Stream (STOMP)
@@ -344,32 +344,32 @@ export default function FiretruckExplorer() {
               <path
                 d="M 625 100 L 665 100"
                 fill="none"
-                stroke="#00e5ff"
+                stroke="var(--node-cyan)"
                 strokeWidth="1.5"
               />
               <path
                 d="M 570 120 L 570 160"
                 fill="none"
-                stroke="#00e5ff"
+                stroke="var(--node-cyan)"
                 strokeWidth="1.5"
               />
               <path
                 d="M 775 100 L 815 100"
                 fill="none"
-                stroke="#00e5ff"
+                stroke="var(--node-cyan)"
                 strokeWidth="1.5"
               />
               <path
                 d="M 720 120 Q 645 150 625 180"
                 fill="none"
-                stroke="#00b0ff"
+                stroke="var(--node-sky)"
                 strokeWidth="1.5"
                 strokeDasharray="2,2"
               />
               <text
                 x="690"
                 y="155"
-                fill="#00e5ff"
+                fill="var(--node-cyan)"
                 style={{ fontSize: "9.5px", fontWeight: "bold" }}
               >
                 STOMP Push
@@ -379,32 +379,32 @@ export default function FiretruckExplorer() {
               <path
                 d="M 625 300 L 665 300"
                 fill="none"
-                stroke="#ff1744"
+                stroke="var(--node-red)"
                 strokeWidth="1.5"
               />
               <path
                 d="M 570 320 L 570 360"
                 fill="none"
-                stroke="#ff1744"
+                stroke="var(--node-red)"
                 strokeWidth="1.5"
               />
               <path
                 d="M 775 300 L 815 300"
                 fill="none"
-                stroke="#ff1744"
+                stroke="var(--node-red)"
                 strokeWidth="1.5"
               />
               <path
                 d="M 720 320 Q 645 350 625 380"
                 fill="none"
-                stroke="#00b0ff"
+                stroke="var(--node-sky)"
                 strokeWidth="1.5"
                 strokeDasharray="2,2"
               />
               <text
                 x="690"
                 y="355"
-                fill="#00e5ff"
+                fill="var(--node-cyan)"
                 style={{ fontSize: "9.5px", fontWeight: "bold" }}
               >
                 STOMP Push
@@ -472,22 +472,29 @@ export default function FiretruckExplorer() {
             padding: "16px",
             backgroundColor: "var(--card-bg)",
             borderRadius: "8px",
-            border: "1px solid #333",
+            border: "1px solid var(--border-color)",
             display: "flex",
             flexDirection: "column",
             gap: "12px",
             ...(isFullscreen
               ? {
-                  maxHeight: "200px",
+                  maxHeight: "260px",
                   overflowY: "auto",
                 }
               : {}),
           }}
         >
           {selectedNode ? (
-            <div style={{ display: "flex", gap: "20px" }}>
-              <div style={{ flex: 1 }}>
-                <h4 style={{ margin: 0, fontSize: "1.05rem", color: selectedNode.color, fontWeight: "bold" }}>
+            <div className="flex flex-col gap-3 min-w-0">
+              <div>
+                <h4
+                  style={{
+                    margin: 0,
+                    fontSize: "1.05rem",
+                    color: selectedNode.color,
+                    fontWeight: "bold",
+                  }}
+                >
                   {selectedNode.name} ({selectedNode.role})
                 </h4>
                 <p
@@ -501,6 +508,24 @@ export default function FiretruckExplorer() {
                   {selectedNode.details}
                 </p>
               </div>
+              {selectedNode.commandsOrCode.length > 0 && (
+                <pre
+                  style={{
+                    margin: 0,
+                    padding: "12px 14px",
+                    borderRadius: "6px",
+                    border: "1px solid var(--border-color)",
+                    backgroundColor: "var(--code-bg)",
+                    color: "var(--text-main)",
+                    fontSize: "0.78rem",
+                    lineHeight: "1.55",
+                    overflowX: "auto",
+                    maxWidth: "100%",
+                  }}
+                >
+                  <code>{selectedNode.commandsOrCode.join("\n")}</code>
+                </pre>
+              )}
             </div>
           ) : (
             <div
