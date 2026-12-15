@@ -102,6 +102,7 @@ export const lab1to6Data: TopologyData = {
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.2/32", desc: "Router ID" },
         { name: "Gi0/3", ip: "192.168.100.1/30", desc: "VRF CLIENT-A" },
+        { name: "Gi0/4", ip: "192.168.200.1/30", desc: "VRF CLIENT-B" },
       ],
       config: ["IS-IS L1/L2", "VRF-Lite Config"],
     },
@@ -264,7 +265,7 @@ export const lab7to9Data: TopologyData = {
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.2/32", desc: "LSR Router ID" },
         { name: "Gi0/0", ip: "10.0.0.2/30", desc: "MPLS to PE1" },
-        { name: "Gi0/1", ip: "10.0.0.5/30", desc: "MPLS to PE2" },
+        { name: "Gi0/1", ip: "10.0.1.1/30", desc: "MPLS to PE2" },
       ],
       config: [
         "Provider Core (LSR)",
@@ -281,7 +282,7 @@ export const lab7to9Data: TopologyData = {
       protocols: ["IS-IS", "MPLS/LDP", "VPNv4", "VRF"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.3/32", desc: "LDP Router ID" },
-        { name: "Gi0/0", ip: "10.0.0.6/30", desc: "MPLS Interface to P1" },
+        { name: "Gi0/0", ip: "10.0.1.2/30", desc: "MPLS Interface to P1" },
         { name: "Gi0/1", ip: "192.168.2.1/30", desc: "VRF Interface to CE2-A" },
       ],
       config: [
