@@ -40,6 +40,7 @@ export default function AdvancedEnterpriseRouting() {
       </p>
 
       <div
+        className="prose-measure"
         style={{
           color: "var(--text-main)",
           fontSize: "1.05rem",
@@ -56,7 +57,7 @@ export default function AdvancedEnterpriseRouting() {
         <p>
           I configured IS-IS (Level 1/2) routing with wide metrics, established
           internal and external BGP peerings (iBGP/eBGP), and achieved client
-          isolation through VRF-Lite Finally, I layered an MPLS L3VPN tunnel
+          isolation through VRF-Lite. Finally, I layered an MPLS L3VPN tunnel
           over the backbone using LDP and MP-BGP, securing it via a site-to-site
           IPsec tunnel (using IKEv2 encryption) directly between the customer
           edge (CE) routers.
