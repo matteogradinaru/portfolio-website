@@ -95,11 +95,11 @@ export default function KuLeuvenEventRegistration() {
           to coordinate trial course registrations for prospective students.
           Developed in an agile scrum team of 6 students (3 juniors, 3 seniors),
           I worked as a Junior Developer focusing on the Spring Boot backend API
-          development and the Next.js / TypeScriptfrontend components.
+          development and the Next.js / TypeScript frontend components.
         </p>
         <p style={{ marginBottom: "15px" }}>
           Key modules include a highly interactive, chatbot-style sliding
-          registration panelthat parses address validation rules dynamically,
+          registration panel that parses address validation rules dynamically,
           automated HTML email confirmations containing a ZXing secure check-in
           QR code attachment, and an administrative portal providing XML
           imports/exports alongside color theme customizations.
