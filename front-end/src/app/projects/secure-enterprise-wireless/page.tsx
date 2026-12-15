@@ -61,7 +61,7 @@ export default function SecureEnterpriseWireless() {
           I deployed a virtual Cisco Catalyst 9800-CL Wireless Controller (WLC)
           to coordinate AP radios. The infrastructure hosts three separate SSIDs
           (Corporate, Guest, IoT) mapped to different VLANs. Security measures
-          include WPA3-Enterprise (802.1X EAP-PEAP) authentication against a
+          include WPA2-Enterprise (802.1X EAP-PEAP) authentication against a
           custom FreeRADIUS server, a localized Web Captive Portal (LWA) for
           guest visitors, and strict inter-VLAN firewall rules inside an
           OPNsense router.

@@ -22,7 +22,7 @@ const projectList = [
       "FreeRADIUS",
       "OPNsense",
       "VLANs",
-      "WPA3",
+      "WPA2-Enterprise",
     ],
     color: "#2979ff",
     link: "/projects/secure-enterprise-wireless",

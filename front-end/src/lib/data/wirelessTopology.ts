@@ -52,7 +52,7 @@ export const wirelessDevices: WirelessDevice[] = [
       },
     ],
     config: [
-      "Corporate SSID: WPA3-Enterprise (802.1X PEAP)",
+      "Corporate SSID: WPA2-Enterprise (802.1X PEAP)",
       "Guest SSID: Captive Portal redirect (LWA)",
       "IoT SSID: WPA2-PSK Protected",
     ],
@@ -173,7 +173,7 @@ export const wirelessDevices: WirelessDevice[] = [
       },
     ],
     config: [
-      "SSID Corporate: VLAN 100, WPA3 Enterprise (802.1X)",
+      "SSID Corporate: VLAN 100, WPA2-Enterprise (802.1X)",
       "SSID Guest: VLAN 200, Webauth Local Web Portal redirect (LWA)",
       "SSID IoT: VLAN 300, WPA2-PSK",
       "RADIUS Server: 10.X.X.3 (Port 1812/1813 Auth/Acct)",
@@ -224,17 +224,17 @@ export const wirelessDevices: WirelessDevice[] = [
         desc: "Management VLAN gateway",
       },
       {
-        name: "vtnet1_vlan100",
+        name: "vtnet0_vlan100",
         ip: "192.168.100.1/24",
         desc: "Corporate gateway SVI",
       },
       {
-        name: "vtnet1_vlan200",
+        name: "vtnet0_vlan200",
         ip: "192.168.200.1/24",
         desc: "Guest gateway SVI",
       },
       {
-        name: "vtnet1_vlan300",
+        name: "vtnet0_vlan300",
         ip: "192.168.30.1/24",
         desc: "IoT gateway SVI",
       },
