@@ -18,6 +18,7 @@ export default function Home() {
             Final-year Applied Computer Science student at UC Leuven Limburg.
           </p>
           <p
+            className="prose-measure"
             style={{
               fontSize: "1.15rem",
               lineHeight: "1.7",

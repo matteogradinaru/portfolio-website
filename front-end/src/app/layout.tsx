@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "../styles/globals.css";
 import "../styles/background.css";
 
 import Background from "@/components/layout/Background";
+import { NavLinks } from "@/components/layout/NavLinks";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeToggle } from "@/components/ThemeToggle";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Matteo's Portfolio",
@@ -31,7 +45,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem>
           <Background />
@@ -40,45 +58,25 @@ export default function RootLayout({
               <div className="logo">
                 <Link
                   href="/"
-                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
+                  className="inline-flex items-center gap-2"
                 >
                   <span
                     style={{
-                      fontFamily: "monospace",
-                      fontWeight: "bold",
-                      color: "var(--primary-color, currentColor)",
+                      fontFamily: "var(--font-mono), monospace",
+                      fontWeight: 700,
+                      color: "var(--heading-color)",
                     }}
                   >
                     &gt;_
                   </span>
-                  <strong>Matteo's Portfolio</strong>
+                  <strong>Matteo&apos;s Portfolio</strong>
                 </Link>
               </div>
               <nav
-                style={{ display: "flex", alignItems: "center", gap: "30px" }}
+                aria-label="Primary"
+                className="header-nav"
               >
-                <ul className="nav-links">
-                  <li>
-                    <Link href="/" className="nav-link">
-                      Home
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/about" className="nav-link">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/projects" className="nav-link">
-                      Projects
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/contact" className="nav-link">
-                      Contact
-                    </Link>
-                  </li>
-                </ul>
+                <NavLinks />
                 <ThemeToggle />
               </nav>
             </header>

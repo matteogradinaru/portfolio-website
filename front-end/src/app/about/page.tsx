@@ -1,5 +1,3 @@
-"use client";
-
 export default function About() {
   return (
     <section className="section">
@@ -15,6 +13,7 @@ export default function About() {
       </h2>
 
       <div
+        className="prose-measure"
         style={{
           fontSize: "1.15rem",
           lineHeight: "1.7",
@@ -36,14 +35,7 @@ export default function About() {
         </p>
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "25px",
-          marginBottom: "40px",
-        }}
-      >
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
         <div
           className="static-card"
           style={{

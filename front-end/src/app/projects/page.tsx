@@ -1,5 +1,4 @@
-"use client";
-
+import type { CSSProperties } from "react";
 import Link from "next/link";
 
 const projectList = [
@@ -92,29 +91,12 @@ export default function Projects() {
         </p>
       </div>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-          gap: "25px",
-        }}
-      >
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {projectList.map((project) => (
           <div
             key={project.id}
-            className="contact-card"
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = project.color;
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "";
-            }}
-            style={{
-              flexDirection: "column",
-              alignItems: "stretch",
-              height: "100%",
-              gap: 0,
-            }}
+            className="contact-card project-card"
+            style={{ "--project-accent": project.color } as CSSProperties}
           >
             {/* Specialization Badge */}
             <div style={{ marginBottom: "12px" }}>
@@ -188,31 +170,7 @@ export default function Projects() {
 
             {/* Link Button */}
             <div>
-              <Link
-                href={project.link}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "100%",
-                  padding: "10px 16px",
-                  borderRadius: "6px",
-                  backgroundColor: "var(--heading-color)",
-                  color: "var(--inverse-text)",
-                  fontSize: "0.9rem",
-                  fontWeight: "bold",
-                  transition: "background-color 0.2s, color 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = project.color;
-                  e.currentTarget.style.color = "#fff";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor =
-                    "var(--heading-color)";
-                  e.currentTarget.style.color = "var(--inverse-text)";
-                }}
-              >
+              <Link href={project.link} className="project-cta-link">
                 View Project Details
               </Link>
             </div>
