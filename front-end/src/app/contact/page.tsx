@@ -64,7 +64,7 @@ export default function Contact() {
       className="section"
       style={{ textAlign: "left", maxWidth: "800px" }}
     >
-      <h2
+      <h1
         className="section-title"
         style={{
           fontSize: "2.5rem",
@@ -73,7 +73,7 @@ export default function Contact() {
         }}
       >
         Let's Connect
-      </h2>
+      </h1>
       <p
         className="prose-measure"
         style={{

@@ -38,6 +38,8 @@ export default function Home() {
           <img
             src="/profile.jpeg"
             alt="Matteo"
+            width={180}
+            height={180}
             draggable="false"
             onContextMenu={(e) => e.preventDefault()}
             style={{

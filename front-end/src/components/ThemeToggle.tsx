@@ -13,13 +13,14 @@ export function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return <div style={{ width: 24, height: 24 }} />;
+    return <div style={{ width: 36, height: 36 }} aria-hidden="true" />;
   }
 
   const isDark = resolvedTheme === "dark";
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="theme-toggle-btn"
       aria-label="Toggle theme"
@@ -35,7 +36,7 @@ export function ThemeToggle() {
         borderRadius: "50%",
       }}
     >
-      {isDark ? <Sun size={20} /> : <Moon size={20} />}
+      {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
     </button>
   );
 }

@@ -1,7 +1,7 @@
 export default function About() {
   return (
     <section className="section">
-      <h2
+      <h1
         className="section-title"
         style={{
           fontSize: "2.5rem",
@@ -10,7 +10,7 @@ export default function About() {
         }}
       >
         About Me
-      </h2>
+      </h1>
 
       <div
         className="prose-measure"
