@@ -1,27 +1,14 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { ProjectNav } from "@/components/layout/ProjectNav";
 import NetworkExplorer from "@/components/ui/NetworkExplorer";
 
 export default function AdvancedEnterpriseRouting() {
   return (
     <section className="section">
       <div style={{ marginBottom: "25px" }}>
-        <Link
-          href="/projects"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            color: "var(--text-muted)",
-            fontSize: "0.95rem",
-            transition: "color 0.2s",
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "var(--node-blue)")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
-        >
-          <ArrowLeft size={16} /> Back to Projects
+        <Link href="/projects" className="back-link">
+          <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
         </Link>
       </div>
 
@@ -40,6 +27,7 @@ export default function AdvancedEnterpriseRouting() {
       </p>
 
       <div
+        className="prose-measure"
         style={{
           color: "var(--text-main)",
           fontSize: "1.05rem",
@@ -56,7 +44,7 @@ export default function AdvancedEnterpriseRouting() {
         <p>
           I configured IS-IS (Level 1/2) routing with wide metrics, established
           internal and external BGP peerings (iBGP/eBGP), and achieved client
-          isolation through VRF-Lite Finally, I layered an MPLS L3VPN tunnel
+          isolation through VRF-Lite. Finally, I layered an MPLS L3VPN tunnel
           over the backbone using LDP and MP-BGP, securing it via a site-to-site
           IPsec tunnel (using IKEv2 encryption) directly between the customer
           edge (CE) routers.
@@ -149,6 +137,8 @@ export default function AdvancedEnterpriseRouting() {
           </li>
         </ul>
       </div>
+
+      <ProjectNav currentSlug="advanced-enterprise-routing" />
     </section>
   );
 }

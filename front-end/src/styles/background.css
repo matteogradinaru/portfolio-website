@@ -1,108 +1,82 @@
-/* Background Animated Glows & Frosted Glass Style */
+/* Subtle Ambient Radial-Gradient Mesh & Matte Grain */
 
 .bg-glow-container {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -2;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  background-color: var(
-    --bg-color
-  ); /* background color transitions with theme */
+  background-color: var(--bg-color);
   pointer-events: none;
   transition: background-color 0.3s ease;
+}
+
+/* Micro-grain overlay to prevent 8-bit gradient banding */
+.bg-glow-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
 .bg-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px); /* high blur effect to blend colors seamlessly */
-  opacity: 0.35; /* desaturated but visible */
+  opacity: 0.38;
   pointer-events: none;
-  mix-blend-mode: multiply;
   will-change: transform;
 }
 
-/* Washed-out pastel light blue (matching the enterprise network/wireless project accents) */
+[data-theme="dark"] .bg-blob {
+  mix-blend-mode: screen;
+  opacity: 0.32;
+}
+
+/* Soft pastel sky blue wash (top-left) */
 .blob-blue {
-  width: 75vw;
-  height: 75vw;
-  max-width: 900px;
-  max-height: 900px;
-  background-color: var(--blob-blue); /* soft pastel blue */
-  top: -20vh;
-  left: -20vw;
-  animation: float-blue 35s infinite alternate ease-in-out;
-  transition: background-color 0.3s ease;
+  width: 85vw;
+  height: 85vw;
+  max-width: 1100px;
+  max-height: 1100px;
+  background: radial-gradient(circle, var(--blob-blue) 0%, transparent 68%);
+  top: -28vh;
+  left: -22vw;
+  animation: float-blue 42s infinite alternate ease-in-out;
 }
 
-/* Washed-out pastel lavender (matching the event registration project accent) */
+/* Soft pastel lavender wash (bottom-right) */
 .blob-lavender {
-  width: 80vw;
-  height: 80vw;
-  max-width: 1000px;
-  max-height: 1000px;
-  background-color: var(--blob-lavender); /* soft pastel lavender */
-  bottom: -25vh;
-  right: -20vw;
-  animation: float-lavender 42s infinite alternate ease-in-out;
-  transition: background-color 0.3s ease;
+  width: 90vw;
+  height: 90vw;
+  max-width: 1200px;
+  max-height: 1200px;
+  background: radial-gradient(circle, var(--blob-lavender) 0%, transparent 68%);
+  bottom: -30vh;
+  right: -22vw;
+  animation: float-lavender 48s infinite alternate ease-in-out;
 }
 
-/* Washed-out pastel warm apricot/orange (matching the smart firetruck project accent) */
+/* Soft warm apricot wash (mid-canvas) */
 .blob-pastel {
-  width: 60vw;
-  height: 60vw;
-  max-width: 800px;
-  max-height: 800px;
-  background-color: var(--blob-pastel); /* soft pastel warm apricot */
-  top: 30vh;
-  left: 25vw;
-  animation: float-pastel 38s infinite alternate ease-in-out;
-  transition: background-color 0.3s ease;
+  width: 70vw;
+  height: 70vw;
+  max-width: 950px;
+  max-height: 950px;
+  background: radial-gradient(circle, var(--blob-pastel) 0%, transparent 68%);
+  top: 22vh;
+  left: 20vw;
+  animation: float-pastel 44s infinite alternate ease-in-out;
 }
 
-/* Frosted glass overlay with heavy matte finish */
-.bg-glass-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  pointer-events: none;
-  background: var(
-    --glass-overlay
-  ); /* slightly transparent to let colors show through */
-  backdrop-filter: blur(70px);
-  -webkit-backdrop-filter: blur(70px);
-  transition: background 0.3s ease;
-}
-
-/* Micro-grain texture overlay for the matte finish */
-.bg-glass-overlay::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.022;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-}
-
-/* slow aniated animations */
 @keyframes float-blue {
   0% {
     transform: translate(0px, 0px) scale(1);
   }
   50% {
-    transform: translate(60px, 40px) scale(1.08);
+    transform: translate(48px, 32px) scale(1.06);
   }
   100% {
-    transform: translate(-30px, -20px) scale(0.95);
+    transform: translate(-24px, -16px) scale(0.96);
   }
 }
 
@@ -111,21 +85,27 @@
     transform: translate(0px, 0px) scale(1);
   }
   50% {
-    transform: translate(-50px, -60px) scale(0.92);
+    transform: translate(-42px, -48px) scale(0.94);
   }
   100% {
-    transform: translate(40px, 30px) scale(1.05);
+    transform: translate(32px, 24px) scale(1.04);
   }
 }
 
 @keyframes float-pastel {
   0% {
-    transform: translate(0px, 0px) scale(0.95);
+    transform: translate(0px, 0px) scale(0.96);
   }
   50% {
-    transform: translate(40px, -30px) scale(1.06);
+    transform: translate(32px, -24px) scale(1.05);
   }
   100% {
-    transform: translate(-40px, 40px) scale(1);
+    transform: translate(-32px, 32px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-blob {
+    animation: none;
   }
 }

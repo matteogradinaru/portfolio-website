@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { ProjectNav } from "@/components/layout/ProjectNav";
 
 const screenshots = [
   { src: "/s1.png", title: "Login Interface" },
@@ -48,20 +49,8 @@ export default function KuLeuvenEventRegistration() {
   return (
     <section className="section">
       <div style={{ marginBottom: "25px" }}>
-        <Link
-          href="/projects"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            color: "var(--text-muted)",
-            fontSize: "0.95rem",
-            transition: "color 0.2s",
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "var(--node-blue)")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
-        >
-          <ArrowLeft size={16} /> Back to Projects
+        <Link href="/projects" className="back-link">
+          <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
         </Link>
       </div>
 
@@ -95,11 +84,11 @@ export default function KuLeuvenEventRegistration() {
           to coordinate trial course registrations for prospective students.
           Developed in an agile scrum team of 6 students (3 juniors, 3 seniors),
           I worked as a Junior Developer focusing on the Spring Boot backend API
-          development and the Next.js / TypeScriptfrontend components.
+          development and the Next.js / TypeScript frontend components.
         </p>
         <p style={{ marginBottom: "15px" }}>
           Key modules include a highly interactive, chatbot-style sliding
-          registration panelthat parses address validation rules dynamically,
+          registration panel that parses address validation rules dynamically,
           automated HTML email confirmations containing a ZXing secure check-in
           QR code attachment, and an administrative portal providing XML
           imports/exports alongside color theme customizations.
@@ -129,8 +118,10 @@ export default function KuLeuvenEventRegistration() {
           }}
         >
           {screenshots.map((img, idx) => (
-            <div
+            <button
               key={idx}
+              type="button"
+              aria-label={`Open ${img.title} screenshot in lightbox`}
               onClick={() => setActiveScreenshotIdx(idx)}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "scale(1.03)";
@@ -142,6 +133,11 @@ export default function KuLeuvenEventRegistration() {
               }}
               style={{
                 position: "relative",
+                display: "block",
+                width: "100%",
+                padding: 0,
+                font: "inherit",
+                textAlign: "left",
                 borderRadius: "8px",
                 overflow: "hidden",
                 border: "1px solid var(--border-color)",
@@ -154,14 +150,19 @@ export default function KuLeuvenEventRegistration() {
               <img
                 src={img.src}
                 alt={img.title}
+                width={1920}
+                height={1080}
+                loading="lazy"
                 style={{
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
+                  display: "block",
                 }}
               />
-              <div
+              <span
                 style={{
+                  display: "block",
                   position: "absolute",
                   bottom: 0,
                   left: 0,
@@ -175,8 +176,8 @@ export default function KuLeuvenEventRegistration() {
                 }}
               >
                 {img.title}
-              </div>
-            </div>
+              </span>
+            </button>
           ))}
         </div>
       </div>
@@ -258,9 +259,14 @@ export default function KuLeuvenEventRegistration() {
         </ul>
       </div>
 
+      <ProjectNav currentSlug="ku-leuven-event-registration" />
+
       {/* Lightbox Modal Overlay for Screenshots */}
       {activeScreenshotIdx !== null && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Screenshot lightbox"
           onClick={() => setActiveScreenshotIdx(null)}
           style={{
             position: "fixed",
@@ -275,10 +281,14 @@ export default function KuLeuvenEventRegistration() {
             justifyContent: "center",
             cursor: "pointer",
             padding: "20px",
+            overscrollBehavior: "contain",
           }}
         >
           {/* Close button at top right */}
           <button
+            type="button"
+            autoFocus
+            aria-label="Close screenshot lightbox"
             onClick={() => setActiveScreenshotIdx(null)}
             style={{
               position: "absolute",
@@ -300,6 +310,8 @@ export default function KuLeuvenEventRegistration() {
 
           {/* Left Navigation Arrow */}
           <button
+            type="button"
+            aria-label="Previous screenshot"
             onClick={(e) => {
               e.stopPropagation();
               setActiveScreenshotIdx((prev) =>
@@ -352,9 +364,13 @@ export default function KuLeuvenEventRegistration() {
             <img
               src={screenshots[activeScreenshotIdx].src}
               alt={screenshots[activeScreenshotIdx].title}
+              width={1920}
+              height={1080}
               style={{
                 maxWidth: "100%",
                 maxHeight: "80vh",
+                width: "auto",
+                height: "auto",
                 borderRadius: "8px",
                 boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
                 border: "1px solid #333",
@@ -378,6 +394,8 @@ export default function KuLeuvenEventRegistration() {
 
           {/* Right Navigation Arrow */}
           <button
+            type="button"
+            aria-label="Next screenshot"
             onClick={(e) => {
               e.stopPropagation();
               setActiveScreenshotIdx((prev) =>

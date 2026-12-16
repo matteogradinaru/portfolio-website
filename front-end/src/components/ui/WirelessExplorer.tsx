@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { useSvgPanZoom } from "@/lib/hooks/useSvgPanZoom";
 import {
+  ExplorerFullscreenButton,
+  ExplorerZoomControls,
+} from "@/components/ui/ExplorerControls";
+import {
   wirelessDevices,
   wirelessLinks,
   getLinkLabelCoords,
@@ -23,9 +27,11 @@ export default function WirelessExplorer() {
     isFullscreen,
     setIsFullscreen,
     svgRef,
-    handleMouseDown,
-    handleMouseMove,
-    handleMouseUp,
+    touchAction,
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerUp,
+    handleClickCapture,
     zoomIn,
     zoomOut,
     resetZoom,
@@ -64,7 +70,7 @@ export default function WirelessExplorer() {
     <div
       style={{
         marginTop: isFullscreen ? "0px" : "15px",
-        border: isFullscreen ? "none" : "1px solid #333",
+        border: isFullscreen ? "none" : "1px solid var(--border-color)",
         borderRadius: isFullscreen ? "0px" : "12px",
         overflow: "hidden",
         backgroundColor: "var(--bg-color)",
@@ -93,7 +99,7 @@ export default function WirelessExplorer() {
       <div
         style={{
           display: "flex",
-          borderBottom: "1px solid #333",
+          borderBottom: "1px solid var(--border-color)",
           backgroundColor: "var(--card-bg)",
           justifyContent: "space-between",
           alignItems: "center",
@@ -110,25 +116,10 @@ export default function WirelessExplorer() {
         >
           Wireless Infrastructure Topology
         </span>
-        <button
-          onClick={() => setIsFullscreen(!isFullscreen)}
-          style={{
-            padding: "12px 20px",
-            border: "none",
-            backgroundColor: "var(--card-bg)",
-            color: "var(--text-main)",
-            cursor: "pointer",
-            fontWeight: "600",
-            fontSize: "0.85rem",
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
-            borderLeft: "1px solid #333",
-            alignSelf: "stretch",
-          }}
-        >
-          {isFullscreen ? "Exit Fullscreen ✕" : "Fullscreen ⛶"}
-        </button>
+        <ExplorerFullscreenButton
+          isFullscreen={isFullscreen}
+          onToggle={() => setIsFullscreen(!isFullscreen)}
+        />
       </div>
 
       {/* Content wrapper */}
@@ -172,7 +163,7 @@ export default function WirelessExplorer() {
               style={{
                 padding: "6px 14px",
                 borderRadius: "20px",
-                border: "1px solid #333",
+                border: "1px solid var(--border-color)",
                 backgroundColor:
                   activeFilter === btn.id ? "var(--node-blue)" : "var(--card-bg)",
                 color: activeFilter === btn.id ? "#fff" : "var(--text-muted)",
@@ -194,72 +185,16 @@ export default function WirelessExplorer() {
             height: isFullscreen ? "calc(100vh - 350px)" : "680px",
             backgroundColor: "var(--bg-color)",
             borderRadius: "8px",
-            border: "1px solid #333",
+            border: "1px solid var(--border-color)",
             overflow: "hidden",
             ...(isFullscreen ? { flex: 1, minHeight: "250px" } : {}),
           }}
         >
-          {/* Control panel buttons */}
-          <div
-            style={{
-              position: "absolute",
-              right: "20px",
-              bottom: "20px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "6px",
-              zIndex: 10,
-            }}
-          >
-            <button
-              onClick={zoomIn}
-              style={{
-                width: "32px",
-                height: "32px",
-                borderRadius: "6px",
-                border: "1px solid #30363d",
-                backgroundColor: "var(--card-bg)",
-                color: "var(--text-main)",
-                cursor: "pointer",
-                fontWeight: "bold",
-                fontSize: "16px",
-              }}
-            >
-              +
-            </button>
-            <button
-              onClick={zoomOut}
-              style={{
-                width: "32px",
-                height: "32px",
-                borderRadius: "6px",
-                border: "1px solid #30363d",
-                backgroundColor: "var(--card-bg)",
-                color: "var(--text-main)",
-                cursor: "pointer",
-                fontWeight: "bold",
-                fontSize: "16px",
-              }}
-            >
-              -
-            </button>
-            <button
-              onClick={resetZoom}
-              style={{
-                width: "45px",
-                height: "26px",
-                borderRadius: "4px",
-                border: "1px solid #30363d",
-                backgroundColor: "var(--card-bg)",
-                color: "var(--text-main)",
-                cursor: "pointer",
-                fontSize: "9px",
-                fontWeight: "bold",
-              }}
-            >
-              Reset
-            </button>
-          </div>
+          <ExplorerZoomControls
+            onZoomIn={zoomIn}
+            onZoomOut={zoomOut}
+            onReset={resetZoom}
+          />
 
           <svg
             ref={svgRef}
@@ -271,11 +206,13 @@ export default function WirelessExplorer() {
               top: 0,
               left: 0,
               cursor: isDragging ? "grabbing" : "grab",
+              touchAction,
             }}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onClickCapture={handleClickCapture}
           >
             {/* Background grid dots for diagram blueprint look */}
             <defs>
@@ -389,7 +326,28 @@ export default function WirelessExplorer() {
 
               {/* Main Enclosures / VM Container Boxes */}
               {/* WLC VM Box */}
-              <g style={{ opacity: getOpacity("device", "wlc"), transition: "opacity 0.3s" }}>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[4].name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[4]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[4]);
+                  }
+                }}
+                style={{
+                  cursor: "pointer",
+                  opacity: getOpacity("device", "wlc"),
+                  transition: "opacity 0.3s",
+                }}
+                className="interactive-node"
+              >
                 <rect
                   x="66"
                   y="556"
@@ -397,8 +355,12 @@ export default function WirelessExplorer() {
                   height="391"
                   rx="8"
                   fill="var(--card-bg)"
-                  stroke="#2979ff"
-                  strokeWidth="2.5"
+                  stroke={
+                    selectedDevice?.id === "wlc"
+                      ? "var(--text-main)"
+                      : "var(--node-blue)"
+                  }
+                  strokeWidth={selectedDevice?.id === "wlc" ? 3.5 : 2.5}
                 />
                 <text
                   x="230.5"
@@ -420,7 +382,7 @@ export default function WirelessExplorer() {
                     height="54"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#2979ff"
+                    stroke="var(--node-blue)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -442,7 +404,7 @@ export default function WirelessExplorer() {
                     cy="840"
                     r="70"
                     fill="var(--bg-color)"
-                    stroke="#2979ff"
+                    stroke="var(--node-blue)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -459,7 +421,28 @@ export default function WirelessExplorer() {
               </g>
 
               {/* FreeRADIUS LXC Container Box */}
-              <g style={{ opacity: getOpacity("device", "radius"), transition: "opacity 0.3s" }}>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[5].name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[5]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[5]);
+                  }
+                }}
+                style={{
+                  cursor: "pointer",
+                  opacity: getOpacity("device", "radius"),
+                  transition: "opacity 0.3s",
+                }}
+                className="interactive-node"
+              >
                 <rect
                   x="414"
                   y="733"
@@ -467,8 +450,12 @@ export default function WirelessExplorer() {
                   height="500"
                   rx="8"
                   fill="var(--card-bg)"
-                  stroke="#1de9b6"
-                  strokeWidth="2.5"
+                  stroke={
+                    selectedDevice?.id === "radius"
+                      ? "var(--text-main)"
+                      : "var(--node-teal)"
+                  }
+                  strokeWidth={selectedDevice?.id === "radius" ? 3.5 : 2.5}
                 />
                 <text
                   x="574.5"
@@ -490,7 +477,7 @@ export default function WirelessExplorer() {
                     height="54"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#1de9b6"
+                    stroke="var(--node-teal)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -512,7 +499,7 @@ export default function WirelessExplorer() {
                     cy="1127.5"
                     r="70"
                     fill="var(--bg-color)"
-                    stroke="#1de9b6"
+                    stroke="var(--node-teal)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -529,7 +516,28 @@ export default function WirelessExplorer() {
               </g>
 
               {/* OPNsense VM Box */}
-              <g style={{ opacity: getOpacity("device", "opnsense"), transition: "opacity 0.3s" }}>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[6].name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[6]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[6]);
+                  }
+                }}
+                style={{
+                  cursor: "pointer",
+                  opacity: getOpacity("device", "opnsense"),
+                  transition: "opacity 0.3s",
+                }}
+                className="interactive-node"
+              >
                 <rect
                   x="756"
                   y="733"
@@ -537,8 +545,12 @@ export default function WirelessExplorer() {
                   height="500"
                   rx="8"
                   fill="var(--card-bg)"
-                  stroke="#ff1744"
-                  strokeWidth="2.5"
+                  stroke={
+                    selectedDevice?.id === "opnsense"
+                      ? "var(--text-main)"
+                      : "var(--node-red)"
+                  }
+                  strokeWidth={selectedDevice?.id === "opnsense" ? 3.5 : 2.5}
                 />
                 <text
                   x="993.5"
@@ -560,7 +572,7 @@ export default function WirelessExplorer() {
                     height="54"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#ff1744"
+                    stroke="var(--node-red)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -584,7 +596,7 @@ export default function WirelessExplorer() {
                     height="54"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#ff1744"
+                    stroke="var(--node-red)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -606,7 +618,7 @@ export default function WirelessExplorer() {
                     cy="1126.5"
                     r="48"
                     fill="var(--bg-color)"
-                    stroke="#ff1744"
+                    stroke="var(--node-red)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -630,7 +642,7 @@ export default function WirelessExplorer() {
                     height="63"
                     rx="4"
                     fill="var(--bg-color)"
-                    stroke="#ff1744"
+                    stroke="var(--node-red)"
                     strokeWidth="1.5"
                   />
                   <text
@@ -693,7 +705,20 @@ export default function WirelessExplorer() {
               {/* Devices clickable interactive layers */}
               {/* Client Device Node */}
               <g
-                onClick={() => setSelectedDevice(wirelessDevices[0])}
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[0].name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[0]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[0]);
+                  }
+                }}
                 style={{
                   cursor: "pointer",
                   opacity: getOpacity("device", "client"),
@@ -706,7 +731,11 @@ export default function WirelessExplorer() {
                   cy="74.5"
                   r="54.5"
                   fill="var(--card-bg)"
-                  stroke={selectedDevice?.id === "client" ? "var(--text-main)" : "#a07cf8"}
+                  stroke={
+                    selectedDevice?.id === "client"
+                      ? "var(--text-main)"
+                      : "var(--node-purple)"
+                  }
                   strokeWidth={selectedDevice?.id === "client" ? 3.5 : 2.5}
                 />
                 <text
@@ -723,7 +752,20 @@ export default function WirelessExplorer() {
 
               {/* Cisco Access Point Node */}
               <g
-                onClick={() => setSelectedDevice(wirelessDevices[1])}
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[1].name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[1]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[1]);
+                  }
+                }}
                 style={{
                   cursor: "pointer",
                   opacity: getOpacity("device", "ap"),
@@ -738,7 +780,11 @@ export default function WirelessExplorer() {
                   height="54"
                   rx="6"
                   fill="var(--card-bg)"
-                  stroke={selectedDevice?.id === "ap" ? "var(--text-main)" : "#00e5ff"}
+                  stroke={
+                    selectedDevice?.id === "ap"
+                      ? "var(--text-main)"
+                      : "var(--node-cyan)"
+                  }
                   strokeWidth={selectedDevice?.id === "ap" ? 3.5 : 2.5}
                 />
                 <text
@@ -755,7 +801,20 @@ export default function WirelessExplorer() {
 
               {/* Physical Switch Node */}
               <g
-                onClick={() => setSelectedDevice(wirelessDevices[2])}
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[2].name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[2]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[2]);
+                  }
+                }}
                 style={{
                   cursor: "pointer",
                   opacity: getOpacity("device", "switch"),
@@ -770,7 +829,11 @@ export default function WirelessExplorer() {
                   height="54"
                   rx="6"
                   fill="var(--card-bg)"
-                  stroke={selectedDevice?.id === "switch" ? "var(--text-main)" : "#00b0ff"}
+                  stroke={
+                    selectedDevice?.id === "switch"
+                      ? "var(--text-main)"
+                      : "var(--node-sky)"
+                  }
                   strokeWidth={selectedDevice?.id === "switch" ? 3.5 : 2.5}
                 />
                 <text
@@ -787,7 +850,20 @@ export default function WirelessExplorer() {
 
               {/* Cyberswitch Node */}
               <g
-                onClick={() => setSelectedDevice(wirelessDevices[3])}
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[3].name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedDevice(wirelessDevices[3]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[3]);
+                  }
+                }}
                 style={{
                   cursor: "pointer",
                   opacity: getOpacity("device", "cyberswitch"),
@@ -803,7 +879,9 @@ export default function WirelessExplorer() {
                   rx="6"
                   fill="var(--card-bg)"
                   stroke={
-                    selectedDevice?.id === "cyberswitch" ? "var(--text-main)" : "#ffab40"
+                    selectedDevice?.id === "cyberswitch"
+                      ? "var(--text-main)"
+                      : "var(--node-orange)"
                   }
                   strokeWidth={selectedDevice?.id === "cyberswitch" ? 3.5 : 2.5}
                 />
@@ -839,7 +917,7 @@ export default function WirelessExplorer() {
             padding: "16px",
             backgroundColor: "var(--bg-color)",
             borderRadius: "8px",
-            border: "1px solid #333",
+            border: "1px solid var(--border-color)",
             display: "flex",
             flexDirection: "column",
             gap: "12px",
@@ -934,7 +1012,7 @@ export default function WirelessExplorer() {
                         key={i}
                         style={{
                           backgroundColor: "var(--bg-color)",
-                          border: "1px solid #21262d",
+                          border: "1px solid var(--border-color)",
                           padding: "8px 12px",
                           borderRadius: "6px",
                           fontSize: "0.8rem",

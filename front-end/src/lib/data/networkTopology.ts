@@ -45,7 +45,7 @@ export const lab1to6Data: TopologyData = {
       name: "ISP-A",
       x: 300,
       y: 50,
-      color: "#ffab40",
+      color: "var(--node-orange)",
       protocols: ["eBGP"],
       interfaces: [
         { name: "Loopback0", ip: "8.8.8.1/32", desc: "Internet Simulator" },
@@ -58,7 +58,7 @@ export const lab1to6Data: TopologyData = {
       name: "ISP-B",
       x: 600,
       y: 50,
-      color: "#ffab40",
+      color: "var(--node-orange)",
       protocols: ["eBGP"],
       interfaces: [
         { name: "Loopback0", ip: "9.9.9.1/32", desc: "Internet Simulator" },
@@ -71,7 +71,7 @@ export const lab1to6Data: TopologyData = {
       name: "EDGE-R1",
       x: 300,
       y: 150,
-      color: "#00e5ff",
+      color: "var(--node-cyan)",
       protocols: ["IS-IS", "eBGP", "iBGP"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.1/32", desc: "Router ID" },
@@ -84,7 +84,7 @@ export const lab1to6Data: TopologyData = {
       name: "EDGE-R2",
       x: 600,
       y: 150,
-      color: "#00e5ff",
+      color: "var(--node-cyan)",
       protocols: ["IS-IS", "eBGP", "iBGP"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.255.2/32", desc: "Router ID" },
@@ -97,11 +97,12 @@ export const lab1to6Data: TopologyData = {
       name: "CORE-R1",
       x: 250,
       y: 280,
-      color: "#00b0ff",
+      color: "var(--node-sky)",
       protocols: ["IS-IS", "iBGP", "VRF"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.2/32", desc: "Router ID" },
         { name: "Gi0/3", ip: "192.168.100.1/30", desc: "VRF CLIENT-A" },
+        { name: "Gi0/4", ip: "192.168.200.1/30", desc: "VRF CLIENT-B" },
       ],
       config: ["IS-IS L1/L2", "VRF-Lite Config"],
     },
@@ -110,7 +111,7 @@ export const lab1to6Data: TopologyData = {
       name: "CORE-R2",
       x: 650,
       y: 280,
-      color: "#00b0ff",
+      color: "var(--node-sky)",
       protocols: ["IS-IS", "iBGP"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.5/32", desc: "Router ID" },
@@ -122,7 +123,7 @@ export const lab1to6Data: TopologyData = {
       name: "DIST-R1",
       x: 550,
       y: 400,
-      color: "#1de9b6",
+      color: "var(--node-teal)",
       protocols: ["IS-IS"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.3/32", desc: "Router ID" },
@@ -134,7 +135,7 @@ export const lab1to6Data: TopologyData = {
       name: "DIST-R2",
       x: 750,
       y: 400,
-      color: "#1de9b6",
+      color: "var(--node-teal)",
       protocols: ["IS-IS"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.4/32", desc: "Router ID" },
@@ -146,7 +147,7 @@ export const lab1to6Data: TopologyData = {
       name: "Router-A",
       x: 150,
       y: 400,
-      color: "#a07cf8",
+      color: "var(--node-purple)",
       protocols: ["VRF"],
       interfaces: [
         { name: "Gi0/0", ip: "192.168.100.2/30", desc: "WAN to CORE-R1" },
@@ -158,7 +159,7 @@ export const lab1to6Data: TopologyData = {
       name: "Router-B",
       x: 350,
       y: 400,
-      color: "#a07cf8",
+      color: "var(--node-purple)",
       protocols: ["VRF"],
       interfaces: [
         { name: "Gi0/0", ip: "192.168.200.2/30", desc: "WAN to CORE-R1" },
@@ -167,32 +168,32 @@ export const lab1to6Data: TopologyData = {
     },
   ],
   connections: [
-    { from: "ispa", to: "edge1", color: "#ffab40", protocols: ["eBGP"] },
-    { from: "ispb", to: "edge2", color: "#ffab40", protocols: ["eBGP"] },
+    { from: "ispa", to: "edge1", color: "var(--node-orange)", protocols: ["eBGP"] },
+    { from: "ispb", to: "edge2", color: "var(--node-orange)", protocols: ["eBGP"] },
     {
       from: "edge1",
       to: "edge2",
       dashed: true,
-      color: "#999",
+      color: "var(--text-muted)",
       protocols: ["iBGP"],
     },
     { from: "edge1", to: "core1", protocols: ["IS-IS", "iBGP"] },
     { from: "edge1", to: "core2", protocols: ["IS-IS", "iBGP"] },
     { from: "edge2", to: "core1", protocols: ["IS-IS", "iBGP"] },
     { from: "edge2", to: "core2", protocols: ["IS-IS", "iBGP"] },
-    { from: "core1", to: "core2", color: "#00e5ff", protocols: ["IS-IS"] },
+    { from: "core1", to: "core2", color: "var(--node-cyan)", protocols: ["IS-IS"] },
     {
       from: "core1",
       to: "routera",
       dashed: true,
-      color: "#a07cf8",
+      color: "var(--node-purple)",
       protocols: ["VRF"],
     },
     {
       from: "core1",
       to: "routerb",
       dashed: true,
-      color: "#a07cf8",
+      color: "var(--node-purple)",
       protocols: ["VRF"],
     },
     { from: "core1", to: "dist1", protocols: ["IS-IS"] },
@@ -209,7 +210,7 @@ export const lab7to9Data: TopologyData = {
       name: "CE1-A",
       x: 100,
       y: 250,
-      color: "#a07cf8",
+      color: "var(--node-purple)",
       protocols: ["VRF", "IPsec"],
       interfaces: [
         {
@@ -240,7 +241,7 @@ export const lab7to9Data: TopologyData = {
       name: "PE1",
       x: 300,
       y: 250,
-      color: "#00e5ff",
+      color: "var(--node-cyan)",
       protocols: ["IS-IS", "MPLS/LDP", "VPNv4", "VRF"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.1/32", desc: "LDP Router ID" },
@@ -259,12 +260,12 @@ export const lab7to9Data: TopologyData = {
       name: "P1",
       x: 500,
       y: 250,
-      color: "#00b0ff",
+      color: "var(--node-sky)",
       protocols: ["IS-IS", "MPLS/LDP"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.2/32", desc: "LSR Router ID" },
         { name: "Gi0/0", ip: "10.0.0.2/30", desc: "MPLS to PE1" },
-        { name: "Gi0/1", ip: "10.0.0.5/30", desc: "MPLS to PE2" },
+        { name: "Gi0/1", ip: "10.0.1.1/30", desc: "MPLS to PE2" },
       ],
       config: [
         "Provider Core (LSR)",
@@ -277,11 +278,11 @@ export const lab7to9Data: TopologyData = {
       name: "PE2",
       x: 700,
       y: 250,
-      color: "#00e5ff",
+      color: "var(--node-cyan)",
       protocols: ["IS-IS", "MPLS/LDP", "VPNv4", "VRF"],
       interfaces: [
         { name: "Loopback0", ip: "10.255.0.3/32", desc: "LDP Router ID" },
-        { name: "Gi0/0", ip: "10.0.0.6/30", desc: "MPLS Interface to P1" },
+        { name: "Gi0/0", ip: "10.0.1.2/30", desc: "MPLS Interface to P1" },
         { name: "Gi0/1", ip: "192.168.2.1/30", desc: "VRF Interface to CE2-A" },
       ],
       config: [
@@ -296,7 +297,7 @@ export const lab7to9Data: TopologyData = {
       name: "CE2-A",
       x: 900,
       y: 250,
-      color: "#a07cf8",
+      color: "var(--node-purple)",
       protocols: ["VRF", "IPsec"],
       interfaces: [
         {
@@ -332,7 +333,7 @@ export const lab7to9Data: TopologyData = {
       from: "pe1",
       to: "pe2",
       dashed: true,
-      color: "#00e5ff",
+      color: "var(--node-cyan)",
       curved: true,
       protocols: ["VPNv4"],
     },
@@ -340,7 +341,7 @@ export const lab7to9Data: TopologyData = {
       from: "ce1a",
       to: "ce2a",
       dashed: true,
-      color: "#ff1744",
+      color: "var(--node-red)",
       curved: true,
       curveOffset: 160,
       protocols: ["IPsec"],
