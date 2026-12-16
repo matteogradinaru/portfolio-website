@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ProjectNav } from "@/components/layout/ProjectNav";
 import NetworkExplorer from "@/components/ui/NetworkExplorer";
+
+export const metadata: Metadata = {
+  title: "Advanced Enterprise Routing & MPLS Backbone",
+  description:
+    "A hands-on network engineering project simulating a service provider backbone and enterprise network in GNS3 with IS-IS, iBGP/eBGP, MPLS L3VPN, VRF-Lite, and IPsec.",
+};
 
 export default function AdvancedEnterpriseRouting() {
   return (

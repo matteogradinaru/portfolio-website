@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ProjectNav } from "@/components/layout/ProjectNav";
 import WirelessExplorer from "@/components/ui/WirelessExplorer";
+
+export const metadata: Metadata = {
+  title: "Secure Enterprise Wireless LAN (WLAN) Infrastructure",
+  description:
+    "Implementation of a secure, segmented enterprise WLAN on Proxmox VE with a Cisco Catalyst 9800-CL WLC, FreeRADIUS 802.1X, and OPNsense firewall routing.",
+};
 
 export default function SecureEnterpriseWireless() {
   return (

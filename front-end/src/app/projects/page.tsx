@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { PROJECTS } from "@/lib/data/projects";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Selected IT infrastructure, enterprise routing, wireless security, IoT DevOps, and full-stack software projects by Matteo Gradinaru.",
+};
 
 export default function Projects() {
   return (

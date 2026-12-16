@@ -21,11 +21,30 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  title: "Matteo's Portfolio",
-  description: "Applied Computer Science Student Portfolio",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Matteo Gradinaru — Portfolio",
+    template: "%s | Matteo Gradinaru",
+  },
+  description:
+    "Applied Computer Science student specializing in IT-Infrastructure, networking, security, cloud, and full-stack development.",
   icons: {
     icon: "/icon.svg",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Matteo Gradinaru — Portfolio",
+  },
+  twitter: {
+    card: "summary",
   },
   robots: {
     index: true,

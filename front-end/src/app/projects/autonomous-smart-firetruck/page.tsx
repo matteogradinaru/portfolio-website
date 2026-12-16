@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ProjectNav } from "@/components/layout/ProjectNav";
 import FiretruckExplorer from "@/components/ui/FiretruckExplorer";
+
+export const metadata: Metadata = {
+  title: "Autonomous Smart Firetruck & Real-Time IoT Dashboard",
+  description:
+    "Collaborative IoT and DevOps integration project connecting ESP32 telemetry sensors to containerized Next.js and Spring Boot services on OKD via GitHub Actions CI/CD.",
+};
 
 export default function AutonomousSmartFiretruck() {
   return (

@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Background and technical skills of Matteo Gradinaru in IT infrastructure, enterprise networking, wireless security, and software development.",
+};
+
 export default function About() {
   return (
     <section className="section">
