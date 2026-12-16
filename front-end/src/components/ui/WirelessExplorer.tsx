@@ -23,9 +23,11 @@ export default function WirelessExplorer() {
     isFullscreen,
     setIsFullscreen,
     svgRef,
-    handleMouseDown,
-    handleMouseMove,
-    handleMouseUp,
+    touchAction,
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerUp,
+    handleClickCapture,
     zoomIn,
     zoomOut,
     resetZoom,
@@ -111,6 +113,8 @@ export default function WirelessExplorer() {
           Wireless Infrastructure Topology
         </span>
         <button
+          type="button"
+          aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
           onClick={() => setIsFullscreen(!isFullscreen)}
           style={{
             padding: "12px 20px",
@@ -212,6 +216,8 @@ export default function WirelessExplorer() {
             }}
           >
             <button
+              type="button"
+              aria-label="Zoom in"
               onClick={zoomIn}
               style={{
                 width: "32px",
@@ -228,6 +234,8 @@ export default function WirelessExplorer() {
               +
             </button>
             <button
+              type="button"
+              aria-label="Zoom out"
               onClick={zoomOut}
               style={{
                 width: "32px",
@@ -244,6 +252,8 @@ export default function WirelessExplorer() {
               -
             </button>
             <button
+              type="button"
+              aria-label="Reset zoom and pan"
               onClick={resetZoom}
               style={{
                 width: "45px",
@@ -271,11 +281,13 @@ export default function WirelessExplorer() {
               top: 0,
               left: 0,
               cursor: isDragging ? "grabbing" : "grab",
+              touchAction,
             }}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onClickCapture={handleClickCapture}
           >
             {/* Background grid dots for diagram blueprint look */}
             <defs>
@@ -390,9 +402,19 @@ export default function WirelessExplorer() {
               {/* Main Enclosures / VM Container Boxes */}
               {/* WLC VM Box */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[4].name}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedDevice(wirelessDevices[4]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[4]);
+                  }
                 }}
                 style={{
                   cursor: "pointer",
@@ -475,9 +497,19 @@ export default function WirelessExplorer() {
 
               {/* FreeRADIUS LXC Container Box */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[5].name}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedDevice(wirelessDevices[5]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[5]);
+                  }
                 }}
                 style={{
                   cursor: "pointer",
@@ -560,9 +592,19 @@ export default function WirelessExplorer() {
 
               {/* OPNsense VM Box */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[6].name}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedDevice(wirelessDevices[6]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[6]);
+                  }
                 }}
                 style={{
                   cursor: "pointer",
@@ -738,9 +780,19 @@ export default function WirelessExplorer() {
               {/* Devices clickable interactive layers */}
               {/* Client Device Node */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[0].name}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedDevice(wirelessDevices[0]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[0]);
+                  }
                 }}
                 style={{
                   cursor: "pointer",
@@ -775,9 +827,19 @@ export default function WirelessExplorer() {
 
               {/* Cisco Access Point Node */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[1].name}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedDevice(wirelessDevices[1]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[1]);
+                  }
                 }}
                 style={{
                   cursor: "pointer",
@@ -814,9 +876,19 @@ export default function WirelessExplorer() {
 
               {/* Physical Switch Node */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[2].name}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedDevice(wirelessDevices[2]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[2]);
+                  }
                 }}
                 style={{
                   cursor: "pointer",
@@ -853,9 +925,19 @@ export default function WirelessExplorer() {
 
               {/* Cyberswitch Node */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect ${wirelessDevices[3].name}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedDevice(wirelessDevices[3]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedDevice(wirelessDevices[3]);
+                  }
                 }}
                 style={{
                   cursor: "pointer",

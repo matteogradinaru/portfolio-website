@@ -21,9 +21,11 @@ export default function NetworkExplorer() {
     isFullscreen,
     setIsFullscreen,
     svgRef,
-    handleMouseDown,
-    handleMouseMove,
-    handleMouseUp,
+    touchAction,
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerUp,
+    handleClickCapture,
     zoomIn,
     zoomOut,
     resetZoom,
@@ -101,10 +103,12 @@ export default function NetworkExplorer() {
       >
         <div style={{ display: "flex", flex: 1 }}>
           <button
+            type="button"
             onClick={() => {
               setSelectedLab("1-6");
               setSelectedDevice(null);
               setActiveProtocol("ALL");
+              resetZoom();
             }}
             style={{
               flex: 1,
@@ -120,10 +124,12 @@ export default function NetworkExplorer() {
             Enterprise Architecture
           </button>
           <button
+            type="button"
             onClick={() => {
               setSelectedLab("7-9");
               setSelectedDevice(null);
               setActiveProtocol("ALL");
+              resetZoom();
             }}
             style={{
               flex: 1,
@@ -141,6 +147,8 @@ export default function NetworkExplorer() {
           </button>
         </div>
         <button
+          type="button"
+          aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
           onClick={() => setIsFullscreen(!isFullscreen)}
           style={{
             padding: "12px 20px",
@@ -248,6 +256,8 @@ export default function NetworkExplorer() {
             }}
           >
             <button
+              type="button"
+              aria-label="Zoom in"
               onClick={zoomIn}
               style={{
                 width: "30px",
@@ -264,6 +274,8 @@ export default function NetworkExplorer() {
               +
             </button>
             <button
+              type="button"
+              aria-label="Zoom out"
               onClick={zoomOut}
               style={{
                 width: "30px",
@@ -280,6 +292,8 @@ export default function NetworkExplorer() {
               -
             </button>
             <button
+              type="button"
+              aria-label="Reset zoom and pan"
               onClick={resetZoom}
               style={{
                 width: "45px",
@@ -306,11 +320,13 @@ export default function NetworkExplorer() {
               top: 0,
               left: 0,
               cursor: isDragging ? "grabbing" : "grab",
+              touchAction,
             }}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onClickCapture={handleClickCapture}
           >
             <g
               transform={`translate(${pan.x}, ${pan.y}) scale(${scale})`}
@@ -565,8 +581,17 @@ export default function NetworkExplorer() {
                 return (
                   <g
                     key={device.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Inspect ${device.name}`}
                     onClick={() => {
                       setSelectedDevice(device);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedDevice(device);
+                      }
                     }}
                     style={{
                       cursor: "pointer",
@@ -709,7 +734,7 @@ export default function NetworkExplorer() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
                   gap: "20px",
                 }}
               >
