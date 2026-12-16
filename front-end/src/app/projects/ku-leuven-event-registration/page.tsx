@@ -1,9 +1,14 @@
-"use client";
-
-import { useState, useEffect } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ProjectNav } from "@/components/layout/ProjectNav";
+import ScreenshotGallery from "@/components/ui/ScreenshotGallery";
+
+export const metadata: Metadata = {
+  title: "KU Leuven Event Registration & Attendance Management System",
+  description:
+    "A full-stack agile web application built for KU Leuven event coordinators. Features a chatbot-style registration flow, automated secure QR emails, and a live web check-in console with sound-alert scanner feedback.",
+};
 
 const screenshots = [
   { src: "/s1.png", title: "Login Interface" },
@@ -11,41 +16,9 @@ const screenshots = [
   { src: "/s3.png", title: "User view registration" },
   { src: "/s4.png", title: "Registration Chatbot" },
   { src: "/s5.png", title: "QR Code Scanner" },
-];
+] as const;
 
 export default function KuLeuvenEventRegistration() {
-  const [activeScreenshotIdx, setActiveScreenshotIdx] = useState<number | null>(
-    null,
-  );
-
-  useEffect(() => {
-    if (activeScreenshotIdx === null) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveScreenshotIdx(null);
-      } else if (e.key === "ArrowLeft") {
-        setActiveScreenshotIdx((prev) =>
-          prev === null
-            ? null
-            : (prev - 1 + screenshots.length) % screenshots.length,
-        );
-      } else if (e.key === "ArrowRight") {
-        setActiveScreenshotIdx((prev) =>
-          prev === null ? null : (prev + 1) % screenshots.length,
-        );
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden"; // lock background scrolling
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [activeScreenshotIdx]);
-
   return (
     <section className="section">
       <div style={{ marginBottom: "25px" }}>
@@ -101,85 +74,27 @@ export default function KuLeuvenEventRegistration() {
       </div>
 
       <div style={{ margin: "40px 0" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "10px", color: "var(--heading-color)" }}>
+        <h2
+          style={{
+            fontSize: "1.5rem",
+            marginBottom: "10px",
+            color: "var(--heading-color)",
+          }}
+        >
           System Screenshots
         </h2>
-        <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", marginBottom: "15px" }}>
+        <p
+          style={{
+            color: "var(--text-muted)",
+            fontSize: "0.9rem",
+            marginBottom: "15px",
+          }}
+        >
           Click on any slide to open the fullscreen lightbox viewer and browse
           the system interfaces:
         </p>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: "15px",
-            marginTop: "10px",
-          }}
-        >
-          {screenshots.map((img, idx) => (
-            <button
-              key={idx}
-              type="button"
-              aria-label={`Open ${img.title} screenshot in lightbox`}
-              onClick={() => setActiveScreenshotIdx(idx)}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "scale(1.03)";
-                e.currentTarget.style.boxShadow = "0 4px 15px rgba(0,0,0,0.3)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "scale(1)";
-                e.currentTarget.style.boxShadow = "none";
-              }}
-              style={{
-                position: "relative",
-                display: "block",
-                width: "100%",
-                padding: 0,
-                font: "inherit",
-                textAlign: "left",
-                borderRadius: "8px",
-                overflow: "hidden",
-                border: "1px solid var(--border-color)",
-                backgroundColor: "var(--card-bg)",
-                aspectRatio: "16/9",
-                cursor: "pointer",
-                transition: "transform 0.2s, box-shadow 0.2s",
-              }}
-            >
-              <img
-                src={img.src}
-                alt={img.title}
-                width={1920}
-                height={1080}
-                loading="lazy"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  display: "block",
-                }}
-              />
-              <span
-                style={{
-                  display: "block",
-                  position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  background: "rgba(0,0,0,0.85)",
-                  color: "#fff",
-                  padding: "6px 10px",
-                  fontSize: "0.75rem",
-                  textAlign: "center",
-                  borderTop: "1px solid #222",
-                }}
-              >
-                {img.title}
-              </span>
-            </button>
-          ))}
-        </div>
+        <ScreenshotGallery screenshots={screenshots} />
       </div>
 
       <div
@@ -208,8 +123,16 @@ export default function KuLeuvenEventRegistration() {
               gap: 0,
             }}
           >
-            <strong style={{ color: "var(--heading-color)" }}>Conversational Chat Form</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+            <strong style={{ color: "var(--heading-color)" }}>
+              Conversational Chat Form
+            </strong>
+            <p
+              style={{
+                fontSize: "0.9rem",
+                color: "var(--text-muted)",
+                marginTop: "5px",
+              }}
+            >
               Replaced static registration inputs with a dynamic conversational
               UI. Enforces a 10-minute timeout reservation window.
             </p>
@@ -222,8 +145,16 @@ export default function KuLeuvenEventRegistration() {
               gap: 0,
             }}
           >
-            <strong style={{ color: "var(--heading-color)" }}>Secure QR Code Generator</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+            <strong style={{ color: "var(--heading-color)" }}>
+              Secure QR Code Generator
+            </strong>
+            <p
+              style={{
+                fontSize: "0.9rem",
+                color: "var(--text-muted)",
+                marginTop: "5px",
+              }}
+            >
               Leveraged Java ZXing libraries and mail-send profiles to construct
               encrypted token QR attachments in automated HTML emails.
             </p>
@@ -236,8 +167,16 @@ export default function KuLeuvenEventRegistration() {
               gap: 0,
             }}
           >
-            <strong style={{ color: "var(--heading-color)" }}>In-Browser Camera Scanning</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+            <strong style={{ color: "var(--heading-color)" }}>
+              In-Browser Camera Scanning
+            </strong>
+            <p
+              style={{
+                fontSize: "0.9rem",
+                color: "var(--text-muted)",
+                marginTop: "5px",
+              }}
+            >
               Integrated camera readers with custom audio chime feedback and
               duplicate-scan protection to enable smooth reception operations.
             </p>
@@ -250,8 +189,16 @@ export default function KuLeuvenEventRegistration() {
               gap: 0,
             }}
           >
-            <strong style={{ color: "var(--heading-color)" }}>Security & Imports</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+            <strong style={{ color: "var(--heading-color)" }}>
+              Security & Imports
+            </strong>
+            <p
+              style={{
+                fontSize: "0.9rem",
+                color: "var(--text-muted)",
+                marginTop: "5px",
+              }}
+            >
               Configured JWT stateless route policies in Spring Security, XML
               parser uploads using Jackson XmlMapper, and PostgreSQL databases.
             </p>
@@ -260,178 +207,6 @@ export default function KuLeuvenEventRegistration() {
       </div>
 
       <ProjectNav currentSlug="ku-leuven-event-registration" />
-
-      {/* Lightbox Modal Overlay for Screenshots */}
-      {activeScreenshotIdx !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Screenshot lightbox"
-          onClick={() => setActiveScreenshotIdx(null)}
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100vw",
-            height: "100vh",
-            backgroundColor: "rgba(0,0,0,0.85)",
-            zIndex: 10000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            cursor: "pointer",
-            padding: "20px",
-            overscrollBehavior: "contain",
-          }}
-        >
-          {/* Close button at top right */}
-          <button
-            type="button"
-            autoFocus
-            aria-label="Close screenshot lightbox"
-            onClick={() => setActiveScreenshotIdx(null)}
-            style={{
-              position: "absolute",
-              top: "20px",
-              right: "20px",
-              background: "rgba(0,0,0,0.5)",
-              border: "1px solid #444",
-              borderRadius: "4px",
-              color: "#fff",
-              fontSize: "0.9rem",
-              padding: "8px 16px",
-              cursor: "pointer",
-              fontWeight: "600",
-              zIndex: 10002,
-            }}
-          >
-            ✕ Close (Esc)
-          </button>
-
-          {/* Left Navigation Arrow */}
-          <button
-            type="button"
-            aria-label="Previous screenshot"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveScreenshotIdx((prev) =>
-                prev === null
-                  ? null
-                  : (prev - 1 + screenshots.length) % screenshots.length,
-              );
-            }}
-            style={{
-              position: "absolute",
-              left: "20px",
-              top: "50%",
-              transform: "translateY(-50%)",
-              background: "rgba(0,0,0,0.5)",
-              border: "1px solid #444",
-              borderRadius: "50%",
-              width: "48px",
-              height: "48px",
-              color: "#fff",
-              fontSize: "1.8rem",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              zIndex: 10002,
-              transition: "background 0.2s",
-            }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.15)")
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.backgroundColor = "rgba(0,0,0,0.5)")
-            }
-          >
-            ⟨
-          </button>
-
-          {/* Image Content Container */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              maxWidth: "80%",
-              maxHeight: "80%",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            <img
-              src={screenshots[activeScreenshotIdx].src}
-              alt={screenshots[activeScreenshotIdx].title}
-              width={1920}
-              height={1080}
-              style={{
-                maxWidth: "100%",
-                maxHeight: "80vh",
-                width: "auto",
-                height: "auto",
-                borderRadius: "8px",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
-                border: "1px solid #333",
-              }}
-            />
-            <div
-              style={{
-                marginTop: "10px",
-                color: "#fff",
-                fontSize: "0.9rem",
-                fontWeight: "500",
-                backgroundColor: "rgba(0,0,0,0.6)",
-                padding: "6px 12px",
-                borderRadius: "4px",
-              }}
-            >
-              {screenshots[activeScreenshotIdx].title} (
-              {activeScreenshotIdx + 1} / {screenshots.length})
-            </div>
-          </div>
-
-          {/* Right Navigation Arrow */}
-          <button
-            type="button"
-            aria-label="Next screenshot"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveScreenshotIdx((prev) =>
-                prev === null ? null : (prev + 1) % screenshots.length,
-              );
-            }}
-            style={{
-              position: "absolute",
-              right: "20px",
-              top: "50%",
-              transform: "translateY(-50%)",
-              background: "rgba(0,0,0,0.5)",
-              border: "1px solid #444",
-              borderRadius: "50%",
-              width: "48px",
-              height: "48px",
-              color: "#fff",
-              fontSize: "1.8rem",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              zIndex: 10002,
-              transition: "background 0.2s",
-            }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.15)")
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.backgroundColor = "rgba(0,0,0,0.5)")
-            }
-          >
-            ⟩
-          </button>
-        </div>
-      )}
     </section>
   );
 }
