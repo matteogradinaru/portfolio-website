@@ -49,20 +49,8 @@ export default function KuLeuvenEventRegistration() {
   return (
     <section className="section">
       <div style={{ marginBottom: "25px" }}>
-        <Link
-          href="/projects"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            color: "var(--text-muted)",
-            fontSize: "0.95rem",
-            transition: "color 0.2s",
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "var(--node-blue)")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
-        >
-          <ArrowLeft size={16} /> Back to Projects
+        <Link href="/projects" className="back-link">
+          <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
         </Link>
       </div>
 
@@ -162,6 +150,9 @@ export default function KuLeuvenEventRegistration() {
               <img
                 src={img.src}
                 alt={img.title}
+                width={1920}
+                height={1080}
+                loading="lazy"
                 style={{
                   width: "100%",
                   height: "100%",
@@ -290,6 +281,7 @@ export default function KuLeuvenEventRegistration() {
             justifyContent: "center",
             cursor: "pointer",
             padding: "20px",
+            overscrollBehavior: "contain",
           }}
         >
           {/* Close button at top right */}
@@ -372,9 +364,13 @@ export default function KuLeuvenEventRegistration() {
             <img
               src={screenshots[activeScreenshotIdx].src}
               alt={screenshots[activeScreenshotIdx].title}
+              width={1920}
+              height={1080}
               style={{
                 maxWidth: "100%",
                 maxHeight: "80vh",
+                width: "auto",
+                height: "auto",
                 borderRadius: "8px",
                 boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
                 border: "1px solid #333",

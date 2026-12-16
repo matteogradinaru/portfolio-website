@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ProjectNav } from "@/components/layout/ProjectNav";
@@ -9,20 +7,8 @@ export default function AutonomousSmartFiretruck() {
   return (
     <section className="section">
       <div style={{ marginBottom: "25px" }}>
-        <Link
-          href="/projects"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            color: "var(--text-muted)",
-            fontSize: "0.95rem",
-            transition: "color 0.2s",
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "var(--node-blue)")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
-        >
-          <ArrowLeft size={16} /> Back to Projects
+        <Link href="/projects" className="back-link">
+          <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
         </Link>
       </div>
 

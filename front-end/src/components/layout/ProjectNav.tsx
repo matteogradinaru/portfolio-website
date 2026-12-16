@@ -1,24 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-
-const PROJECTS = [
-  {
-    slug: "advanced-enterprise-routing",
-    title: "Advanced Enterprise Routing & MPLS Backbone",
-  },
-  {
-    slug: "secure-enterprise-wireless",
-    title: "Secure Enterprise Wireless LAN (WLAN) Infrastructure",
-  },
-  {
-    slug: "ku-leuven-event-registration",
-    title: "KU Leuven Event Registration & Attendance Management System",
-  },
-  {
-    slug: "autonomous-smart-firetruck",
-    title: "Autonomous Smart Firetruck & Real-Time IoT Dashboard",
-  },
-] as const;
+import { PROJECTS } from "@/lib/data/projects";
 
 export function ProjectNav({ currentSlug }: { currentSlug: string }) {
   const index = PROJECTS.findIndex((p) => p.slug === currentSlug);
@@ -30,7 +12,7 @@ export function ProjectNav({ currentSlug }: { currentSlug: string }) {
   return (
     <nav aria-label="Project navigation" className="project-nav">
       {prev ? (
-        <Link href={`/projects/${prev.slug}`} className="project-nav-link">
+        <Link href={prev.link} className="project-nav-link">
           <ArrowLeft size={16} aria-hidden="true" className="shrink-0" />
           <span>
             <span className="project-nav-label">Previous</span>
@@ -42,7 +24,7 @@ export function ProjectNav({ currentSlug }: { currentSlug: string }) {
       )}
       {next && (
         <Link
-          href={`/projects/${next.slug}`}
+          href={next.link}
           className="project-nav-link project-nav-link-next"
         >
           <span>

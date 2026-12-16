@@ -5,6 +5,7 @@
 /* Global CSS - Simple and Clean */
 
 :root {
+  color-scheme: light;
   --bg-color: #f8fafc;
   --text-main: #22262e;
   --text-muted: #525965;
@@ -29,6 +30,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-color: #0b0d12;
   --text-main: #edf0f5;
   --text-muted: #b4bcc8;
@@ -244,6 +246,19 @@ main {
 
 .footer-link:hover {
   color: var(--heading-color);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--node-blue);
 }
 
 .project-nav {
