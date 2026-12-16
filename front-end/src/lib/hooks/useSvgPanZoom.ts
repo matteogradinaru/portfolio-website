@@ -6,7 +6,6 @@ interface PanZoomOptions {
   minScale?: number;
   maxScale?: number;
   zoomFactor?: number;
-  dragFactor?: number;
 }
 
 interface PointerDragState {

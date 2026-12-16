@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { useSvgPanZoom } from "@/lib/hooks/useSvgPanZoom";
+import {
+  ExplorerFullscreenButton,
+  ExplorerZoomControls,
+} from "@/components/ui/ExplorerControls";
 import { infrastructureNodes, NodeInfo } from "@/lib/data/firetruckTopology";
 
 export default function FiretruckExplorer() {
@@ -77,27 +81,10 @@ export default function FiretruckExplorer() {
         >
           Deployment Topology
         </span>
-        <button
-          type="button"
-          aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-          onClick={() => setIsFullscreen(!isFullscreen)}
-          style={{
-            padding: "12px 20px",
-            border: "none",
-            backgroundColor: "var(--card-bg)",
-            color: "var(--text-main)",
-            cursor: "pointer",
-            fontWeight: "600",
-            fontSize: "0.85rem",
-            display: "flex",
-            alignItems: "center",
-            gap: "6px",
-            borderLeft: "1px solid var(--border-color)",
-            alignSelf: "stretch",
-          }}
-        >
-          {isFullscreen ? "Exit Fullscreen ✕" : "Fullscreen ⛶"}
-        </button>
+        <ExplorerFullscreenButton
+          isFullscreen={isFullscreen}
+          onToggle={() => setIsFullscreen(!isFullscreen)}
+        />
       </div>
 
       <div
@@ -125,72 +112,11 @@ export default function FiretruckExplorer() {
             ...(isFullscreen ? { flex: 1, minHeight: "250px" } : {}),
           }}
         >
-          {/* Zoom Controls */}
-          <div
-            style={{
-              position: "absolute",
-              right: "15px",
-              bottom: "15px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "5px",
-              zIndex: 10,
-            }}
-          >
-            <button
-              type="button"
-              aria-label="Zoom in"
-              onClick={zoomIn}
-              style={{
-                width: "30px",
-                height: "30px",
-                borderRadius: "4px",
-                border: "1px solid var(--border-color)",
-                backgroundColor: "var(--card-bg)",
-                color: "var(--text-main)",
-                cursor: "pointer",
-                fontWeight: "bold",
-                fontSize: "14px",
-              }}
-            >
-              +
-            </button>
-            <button
-              type="button"
-              aria-label="Zoom out"
-              onClick={zoomOut}
-              style={{
-                width: "30px",
-                height: "30px",
-                borderRadius: "4px",
-                border: "1px solid var(--border-color)",
-                backgroundColor: "var(--card-bg)",
-                color: "var(--text-main)",
-                cursor: "pointer",
-                fontWeight: "bold",
-                fontSize: "14px",
-              }}
-            >
-              -
-            </button>
-            <button
-              type="button"
-              aria-label="Reset zoom and pan"
-              onClick={resetZoom}
-              style={{
-                width: "45px",
-                height: "25px",
-                borderRadius: "4px",
-                border: "1px solid var(--border-color)",
-                backgroundColor: "var(--card-bg)",
-                color: "var(--text-main)",
-                cursor: "pointer",
-                fontSize: "10px",
-              }}
-            >
-              Reset
-            </button>
-          </div>
+          <ExplorerZoomControls
+            onZoomIn={zoomIn}
+            onZoomOut={zoomOut}
+            onReset={resetZoom}
+          />
 
           <svg
             ref={svgRef}
