@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { ProjectNav } from "@/components/layout/ProjectNav";
 import WirelessExplorer from "@/components/ui/WirelessExplorer";
 
 export default function SecureEnterpriseWireless() {
@@ -154,6 +155,8 @@ export default function SecureEnterpriseWireless() {
           </li>
         </ul>
       </div>
+
+      <ProjectNav currentSlug="secure-enterprise-wireless" />
     </section>
   );
 }

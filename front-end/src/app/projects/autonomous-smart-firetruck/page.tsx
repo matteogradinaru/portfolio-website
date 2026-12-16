@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { ProjectNav } from "@/components/layout/ProjectNav";
 import FiretruckExplorer from "@/components/ui/FiretruckExplorer";
 
 export default function AutonomousSmartFiretruck() {
@@ -159,6 +160,8 @@ export default function AutonomousSmartFiretruck() {
           </li>
         </ul>
       </div>
+
+      <ProjectNav currentSlug="autonomous-smart-firetruck" />
     </section>
   );
 }

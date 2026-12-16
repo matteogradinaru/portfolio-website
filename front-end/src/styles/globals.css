@@ -89,7 +89,8 @@ kbd {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+g[role="button"]:focus-visible {
   outline: 2px solid var(--node-blue);
   outline-offset: 3px;
   border-radius: 4px;
@@ -216,6 +217,82 @@ main {
   border-top: 1px solid var(--border-color);
   margin-top: 60px;
   transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-link {
+  color: var(--text-light);
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--heading-color);
+}
+
+.project-nav {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.project-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 48%;
+  transition: color 0.2s ease;
+}
+
+.project-nav-link:hover {
+  color: var(--node-blue);
+}
+
+.project-nav-link-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.project-nav-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+
+.project-nav-title {
+  display: block;
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .footer-inner {
+    justify-content: center;
+  }
+  .project-nav-link {
+    max-width: 100%;
+  }
 }
 
 /* Contact page styling */

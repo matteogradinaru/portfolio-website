@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { ProjectNav } from "@/components/layout/ProjectNav";
 import NetworkExplorer from "@/components/ui/NetworkExplorer";
 
 export default function AdvancedEnterpriseRouting() {
@@ -150,6 +151,8 @@ export default function AdvancedEnterpriseRouting() {
           </li>
         </ul>
       </div>
+
+      <ProjectNav currentSlug="advanced-enterprise-routing" />
     </section>
   );
 }

@@ -84,19 +84,35 @@ export default function RootLayout({
             <main>{children}</main>
 
             <footer className="footer">
-              <p
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "6px",
-                }}
-              >
+              <div className="footer-inner">
                 <span>
-                  &copy; {new Date().getFullYear()} Personal portfolio. All
-                  rights reserved.
+                  &copy; {new Date().getFullYear()} Matteo Gradinaru. All rights
+                  reserved.
                 </span>
-              </p>
+                <nav aria-label="Footer" className="footer-links">
+                  <a
+                    href="https://github.com/matteogradinaru"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-link"
+                  >
+                    GitHub
+                  </a>
+                  <span aria-hidden="true">&middot;</span>
+                  <a
+                    href="https://www.linkedin.com/in/gradinaru-matteo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-link"
+                  >
+                    LinkedIn
+                  </a>
+                  <span aria-hidden="true">&middot;</span>
+                  <Link href="/privacy" className="footer-link">
+                    Privacy
+                  </Link>
+                </nav>
+              </div>
             </footer>
           </div>
         </ThemeProvider>
