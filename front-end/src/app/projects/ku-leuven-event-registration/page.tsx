@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { ProjectNav } from "@/components/layout/ProjectNav";
 
 const screenshots = [
   { src: "/s1.png", title: "Login Interface" },
@@ -129,8 +130,10 @@ export default function KuLeuvenEventRegistration() {
           }}
         >
           {screenshots.map((img, idx) => (
-            <div
+            <button
               key={idx}
+              type="button"
+              aria-label={`Open ${img.title} screenshot in lightbox`}
               onClick={() => setActiveScreenshotIdx(idx)}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "scale(1.03)";
@@ -142,6 +145,11 @@ export default function KuLeuvenEventRegistration() {
               }}
               style={{
                 position: "relative",
+                display: "block",
+                width: "100%",
+                padding: 0,
+                font: "inherit",
+                textAlign: "left",
                 borderRadius: "8px",
                 overflow: "hidden",
                 border: "1px solid var(--border-color)",
@@ -158,10 +166,12 @@ export default function KuLeuvenEventRegistration() {
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
+                  display: "block",
                 }}
               />
-              <div
+              <span
                 style={{
+                  display: "block",
                   position: "absolute",
                   bottom: 0,
                   left: 0,
@@ -175,8 +185,8 @@ export default function KuLeuvenEventRegistration() {
                 }}
               >
                 {img.title}
-              </div>
-            </div>
+              </span>
+            </button>
           ))}
         </div>
       </div>
@@ -258,9 +268,14 @@ export default function KuLeuvenEventRegistration() {
         </ul>
       </div>
 
+      <ProjectNav currentSlug="ku-leuven-event-registration" />
+
       {/* Lightbox Modal Overlay for Screenshots */}
       {activeScreenshotIdx !== null && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Screenshot lightbox"
           onClick={() => setActiveScreenshotIdx(null)}
           style={{
             position: "fixed",
@@ -279,6 +294,9 @@ export default function KuLeuvenEventRegistration() {
         >
           {/* Close button at top right */}
           <button
+            type="button"
+            autoFocus
+            aria-label="Close screenshot lightbox"
             onClick={() => setActiveScreenshotIdx(null)}
             style={{
               position: "absolute",
@@ -300,6 +318,8 @@ export default function KuLeuvenEventRegistration() {
 
           {/* Left Navigation Arrow */}
           <button
+            type="button"
+            aria-label="Previous screenshot"
             onClick={(e) => {
               e.stopPropagation();
               setActiveScreenshotIdx((prev) =>
@@ -378,6 +398,8 @@ export default function KuLeuvenEventRegistration() {
 
           {/* Right Navigation Arrow */}
           <button
+            type="button"
+            aria-label="Next screenshot"
             onClick={(e) => {
               e.stopPropagation();
               setActiveScreenshotIdx((prev) =>
