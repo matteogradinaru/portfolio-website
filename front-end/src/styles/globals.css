@@ -13,7 +13,6 @@
   --border-color: #dfe3ea;
   --card-bg: rgba(255, 255, 255, 0.78);
   --code-bg: rgba(15, 23, 42, 0.05);
-  --glass-overlay: rgba(248, 250, 252, 0.35);
   --blob-blue: #cce0ff;
   --blob-lavender: #e9d7ff;
   --blob-pastel: #ffe8cc;
@@ -38,7 +37,6 @@
   --border-color: #2c3240;
   --card-bg: rgba(24, 27, 35, 0.8);
   --code-bg: rgba(0, 0, 0, 0.38);
-  --glass-overlay: rgba(11, 13, 18, 0.45);
   --blob-blue: #1a365d;
   --blob-lavender: #3b2858;
   --blob-pastel: #4a3424;
@@ -54,10 +52,13 @@
   --inverse-text: #0b0d12;
 }
 
-html,
-body {
-  background-color: var(--bg-color) !important;
+html {
+  background-color: var(--bg-color);
   overflow-y: scroll; /* Force scrollbar to prevent layout shift between short and long pages */
+}
+
+body {
+  background-color: transparent;
 }
 
 @layer base {
@@ -110,6 +111,8 @@ ul {
 }
 
 .container {
+  position: relative;
+  z-index: 1;
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 20px;
