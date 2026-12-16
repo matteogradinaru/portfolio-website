@@ -1,4 +1,4 @@
-"use client";
+import ProfileImage from "@/components/ui/ProfileImage";
 
 export default function Home() {
   return (
@@ -35,23 +35,7 @@ export default function Home() {
 
         {/* Protected Profile Image */}
         <div style={{ flexShrink: 0 }}>
-          <img
-            src="/profile.jpeg"
-            alt="Matteo"
-            width={180}
-            height={180}
-            draggable="false"
-            onContextMenu={(e) => e.preventDefault()}
-            style={{
-              width: "180px",
-              height: "180px",
-              borderRadius: "50%",
-              objectFit: "cover",
-              userSelect: "none",
-              WebkitUserSelect: "none",
-              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
-            }}
-          />
+          <ProfileImage />
         </div>
       </div>
     </section>
