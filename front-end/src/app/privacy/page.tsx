@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           marginBottom: "30px",
         }}
       >
-        Last updated: December 16, 2026
+        Last updated: December 23, 2026
       </p>
 
       <div
@@ -79,26 +79,31 @@ export default function PrivacyPage() {
         </div>
 
         <div>
-          <h2 style={headingStyle}>No Tracking &amp; No Cookies</h2>
+          <h2 style={headingStyle}>No Tracking &amp; Strictly Necessary Storage</h2>
           <p style={{ color: "var(--text-muted)" }}>
-            This site uses zero analytics trackers, advertising cookies,
-            third-party scripts, or external font CDNs. Fonts are self-hosted at
-            build time. The only browser storage used is a strictly necessary{" "}
+            This site uses zero analytics trackers, advertising cookies, or
+            external font CDNs; fonts are self-hosted at build time. The only
+            application storage used is a strictly necessary{" "}
             <code>localStorage</code> entry (<code>theme</code>) to remember
-            your light or dark mode preference on your device, so no cookie
-            banner is required.
+            your light or dark mode preference on your device. Because traffic
+            is proxied through Cloudflare for DDoS and bot protection,
+            Cloudflare may set strictly necessary security cookies (such as{" "}
+            <code>__cf_bm</code> or <code>cf_clearance</code>) and run an edge
+            bot-detection check under GDPR Art. 6(1)(f). No consent banner is
+            required for strictly necessary security and preference storage.
           </p>
         </div>
 
         <div>
-          <h2 style={headingStyle}>Server Access Logs</h2>
+          <h2 style={headingStyle}>Edge Proxy &amp; Server Access Logs</h2>
           <p style={{ color: "var(--text-muted)" }}>
-            The self-hosted reverse proxy records standard HTTP access logs (IP
-            address, timestamp, requested path, and user agent) strictly for
-            security and troubleshooting under GDPR Art. 6(1)(f) (legitimate
-            interest). Logs are rotated and deleted within 14 days (or
-            IP-anonymized) and are never used for profiling or shared with third
-            parties.
+            Traffic is routed through Cloudflare for TLS termination, DDoS
+            mitigation, and bot filtering, and then forwarded to the self-hosted
+            reverse proxy. Standard HTTP access logs (IP address, timestamp,
+            requested path, and user agent) are recorded strictly for security
+            and troubleshooting under GDPR Art. 6(1)(f) (legitimate interest).
+            Origin logs are rotated and deleted within 14 days (or
+            IP-anonymized) and are never used for profiling or marketing.
           </p>
         </div>
 
