@@ -89,29 +89,12 @@ export default function Contact() {
 
       <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         {/* Email */}
-        <div
-          className="contact-card"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <a
-            href={`mailto:${email}`}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "15px",
-              flexGrow: 1,
-              textDecoration: "none",
-              color: "inherit",
-            }}
-          >
+        <div className="contact-card contact-item contact-item-email">
+          <a href={`mailto:${email}`} className="contact-item-main">
             <div className="contact-icon-wrapper">
               <Mail size={22} color="var(--heading-color)" aria-hidden="true" />
             </div>
-            <div>
+            <div className="contact-item-text">
               <span className="contact-text-label">Email</span>
               <span className="contact-text-value">{email}</span>
             </div>
@@ -154,18 +137,13 @@ export default function Contact() {
           href="https://www.linkedin.com/in/gradinaru-matteo"
           target="_blank"
           rel="noopener noreferrer"
-          className="contact-card"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
+          className="contact-card contact-item"
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
+          <div className="contact-item-main">
             <div className="contact-icon-wrapper">
               <LinkedInIcon />
             </div>
-            <div>
+            <div className="contact-item-text">
               <span className="contact-text-label">LinkedIn</span>
               <span className="contact-text-value">gradinaru-matteo</span>
             </div>
@@ -174,7 +152,7 @@ export default function Contact() {
           <ExternalLink
             size={16}
             color="var(--heading-color)"
-            style={{ opacity: 0.6, marginRight: "5px" }}
+            className="contact-item-arrow"
             aria-hidden="true"
           />
         </a>
@@ -184,18 +162,13 @@ export default function Contact() {
           href="https://github.com/matteogradinaru"
           target="_blank"
           rel="noopener noreferrer"
-          className="contact-card"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
+          className="contact-card contact-item"
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
+          <div className="contact-item-main">
             <div className="contact-icon-wrapper">
               <GitHubIcon />
             </div>
-            <div>
+            <div className="contact-item-text">
               <span className="contact-text-label">GitHub</span>
               <span className="contact-text-value">matteogradinaru</span>
             </div>
@@ -204,7 +177,7 @@ export default function Contact() {
           <ExternalLink
             size={16}
             color="var(--heading-color)"
-            style={{ opacity: 0.6, marginRight: "5px" }}
+            className="contact-item-arrow"
             aria-hidden="true"
           />
         </a>
