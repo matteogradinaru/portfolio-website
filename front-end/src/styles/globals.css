@@ -115,7 +115,7 @@ ul {
 .container {
   position: relative;
   z-index: 1;
-  max-width: 1300px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
   min-height: 100vh;
@@ -172,6 +172,45 @@ main {
   background-color: var(--heading-color);
 }
 
+.hero {
+  padding: 100px 0;
+}
+
+.hero-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem 4rem;
+  flex-wrap: wrap;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 4vw + 1rem, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+  color: var(--heading-color);
+  transition: color 0.3s ease;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.2rem, 1.5vw + 0.75rem, 1.5rem);
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  transition: color 0.3s ease;
+}
+
+.profile-image {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
 @media (max-width: 640px) {
   .header {
     padding: 24px 0;
@@ -185,24 +224,13 @@ main {
     gap: 14px;
     font-size: 0.95rem;
   }
-}
-
-.hero {
-  padding: 100px 0;
-}
-
-.hero-title {
-  font-size: 3rem;
-  margin-bottom: 10px;
-  color: var(--heading-color);
-  transition: color 0.3s ease;
-}
-
-.hero-subtitle {
-  font-size: 1.5rem;
-  color: var(--text-muted);
-  margin-bottom: 30px;
-  transition: color 0.3s ease;
+  .hero {
+    padding: 48px 0;
+  }
+  .profile-image {
+    width: 160px;
+    height: 160px;
+  }
 }
 
 .section {
@@ -338,11 +366,35 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 48px;
   height: 48px;
   border-radius: 50%;
   background-color: rgba(128, 128, 128, 0.15);
   transition: background-color 0.2s ease;
+}
+
+.contact-item {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contact-item-main {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-item-text {
+  min-width: 0;
+}
+
+.contact-item-arrow {
+  flex-shrink: 0;
+  opacity: 0.6;
+  margin-right: 4px;
 }
 
 .contact-card:hover .contact-icon-wrapper {
@@ -505,18 +557,19 @@ main {
 }
 
 @media (max-width: 600px) {
-  .contact-card {
-    flex-direction: column;
-    align-items: flex-start;
+  .contact-item {
+    padding: 16px 18px;
     gap: 12px;
-    padding: 20px;
   }
-  .contact-copy-btn {
+  .contact-item-email {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .contact-item-email .contact-copy-btn {
     align-self: flex-end;
-    width: auto;
   }
-  .contact-card > a {
-    width: 100%;
+  .contact-text-value {
+    font-size: 1.05rem;
   }
 }
 

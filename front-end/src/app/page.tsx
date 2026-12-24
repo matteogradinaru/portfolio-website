@@ -3,15 +3,7 @@ import ProfileImage from "@/components/ui/ProfileImage";
 export default function Home() {
   return (
     <section className="hero">
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "2rem",
-          flexWrap: "wrap",
-        }}
-      >
+      <div className="hero-layout">
         <div style={{ flex: "1 1 300px" }}>
           <h1 className="hero-title">Hello, I'm Matteo</h1>
           <p className="hero-subtitle">
