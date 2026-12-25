@@ -1,5 +1,7 @@
 "use client";
 
+import { Maximize2, Minimize2, Minus, Plus } from "lucide-react";
+
 export function ExplorerFullscreenButton({
   isFullscreen,
   onToggle,
@@ -10,24 +12,21 @@ export function ExplorerFullscreenButton({
   return (
     <button
       type="button"
+      className="explorer-fullscreen-btn"
       aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
       onClick={onToggle}
-      style={{
-        padding: "12px 20px",
-        border: "none",
-        backgroundColor: "var(--card-bg)",
-        color: "var(--text-main)",
-        cursor: "pointer",
-        fontWeight: "600",
-        fontSize: "0.85rem",
-        display: "flex",
-        alignItems: "center",
-        gap: "6px",
-        borderLeft: "1px solid var(--border-color)",
-        alignSelf: "stretch",
-      }}
     >
-      {isFullscreen ? "Exit Fullscreen ✕" : "Fullscreen ⛶"}
+      {isFullscreen ? (
+        <>
+          <Minimize2 size={14} aria-hidden="true" />
+          <span>Exit Fullscreen</span>
+        </>
+      ) : (
+        <>
+          <Maximize2 size={14} aria-hidden="true" />
+          <span>Fullscreen</span>
+        </>
+      )}
     </button>
   );
 }
@@ -41,62 +40,31 @@ export function ExplorerZoomControls({
   onZoomOut: () => void;
   onReset: () => void;
 }) {
-  const iconBtnStyle = {
-    width: "30px",
-    height: "30px",
-    borderRadius: "4px",
-    border: "1px solid var(--border-color)",
-    backgroundColor: "var(--card-bg)",
-    color: "var(--text-main)",
-    cursor: "pointer",
-    fontWeight: "bold",
-    fontSize: "14px",
-  } as const;
-
   return (
-    <div
-      style={{
-        position: "absolute",
-        right: "15px",
-        bottom: "15px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "5px",
-        zIndex: 10,
-      }}
-    >
+    <div className="explorer-zoom-bar" role="group" aria-label="Zoom controls">
       <button
         type="button"
-        aria-label="Zoom in"
-        onClick={onZoomIn}
-        style={iconBtnStyle}
-      >
-        +
-      </button>
-      <button
-        type="button"
+        className="explorer-zoom-btn"
         aria-label="Zoom out"
         onClick={onZoomOut}
-        style={iconBtnStyle}
       >
-        -
+        <Minus size={14} aria-hidden="true" />
       </button>
       <button
         type="button"
+        className="explorer-zoom-btn explorer-zoom-btn-fit"
         aria-label="Reset zoom and pan"
         onClick={onReset}
-        style={{
-          width: "45px",
-          height: "25px",
-          borderRadius: "4px",
-          border: "1px solid var(--border-color)",
-          backgroundColor: "var(--card-bg)",
-          color: "var(--text-main)",
-          cursor: "pointer",
-          fontSize: "10px",
-        }}
       >
-        Reset
+        Fit
+      </button>
+      <button
+        type="button"
+        className="explorer-zoom-btn"
+        aria-label="Zoom in"
+        onClick={onZoomIn}
+      >
+        <Plus size={14} aria-hidden="true" />
       </button>
     </div>
   );

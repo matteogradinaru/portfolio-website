@@ -1,6 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef, PointerEvent, MouseEvent } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  PointerEvent,
+  MouseEvent,
+} from "react";
 
 interface PanZoomOptions {
   minScale?: number;
@@ -157,12 +164,12 @@ export function useSvgPanZoom(options: PanZoomOptions = {}) {
 
   const zoomIn = () => setScale((prev) => Math.min(prev + 0.15, maxScale));
   const zoomOut = () => setScale((prev) => Math.max(prev - 0.15, minScale));
-  const resetZoom = () => {
+  const resetZoom = useCallback(() => {
     pointerStateRef.current = null;
     setIsDragging(false);
     setScale(1);
     setPan({ x: 0, y: 0 });
-  };
+  }, []);
 
   return {
     scale,

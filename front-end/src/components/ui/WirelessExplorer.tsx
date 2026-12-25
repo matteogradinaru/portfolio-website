@@ -1,11 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useSvgPanZoom } from "@/lib/hooks/useSvgPanZoom";
-import {
-  ExplorerFullscreenButton,
-  ExplorerZoomControls,
-} from "@/components/ui/ExplorerControls";
+import TopologyExplorerShell from "@/components/ui/TopologyExplorerShell";
 import {
   wirelessDevices,
   wirelessLinks,
@@ -14,28 +10,20 @@ import {
   WirelessDevice,
 } from "@/lib/data/wirelessTopology";
 
+const WIRELESS_FILTERS: { id: WirelessFilter; label: string }[] = [
+  { id: "ALL", label: "All Layers" },
+  { id: "INFRASTRUCTURE", label: "Infrastructure" },
+  { id: "VLANS", label: "VLANs & Trunks" },
+  { id: "CAPWAP", label: "CAPWAP Tunnels" },
+  { id: "802.1X", label: "802.1X Auth" },
+  { id: "PORTAL", label: "Guest Captive Portal" },
+];
+
 export default function WirelessExplorer() {
   const [activeFilter, setActiveFilter] = useState<WirelessFilter>("ALL");
   const [selectedDevice, setSelectedDevice] = useState<WirelessDevice | null>(
     null,
   );
-
-  const {
-    scale,
-    pan,
-    isDragging,
-    isFullscreen,
-    setIsFullscreen,
-    svgRef,
-    touchAction,
-    handlePointerDown,
-    handlePointerMove,
-    handlePointerUp,
-    handleClickCapture,
-    zoomIn,
-    zoomOut,
-    resetZoom,
-  } = useSvgPanZoom({ minScale: 0.3, maxScale: 2.5, zoomFactor: 0.05 });
 
   const getOpacity = (type: "device" | "link" | "other", id: string) => {
     if (activeFilter === "ALL") return 1;
@@ -66,1059 +54,776 @@ export default function WirelessExplorer() {
     return 1;
   };
 
-  return (
-    <div
-      style={{
-        marginTop: isFullscreen ? "0px" : "15px",
-        border: isFullscreen ? "none" : "1px solid var(--border-color)",
-        borderRadius: isFullscreen ? "0px" : "12px",
-        overflow: "hidden",
-        backgroundColor: "var(--bg-color)",
-        color: "var(--text-main)",
-        display: "flex",
-        flexDirection: "column",
-        fontFamily: "Inter, system-ui, sans-serif",
-        ...(isFullscreen
-          ? {
-              position: "fixed",
-              top: 0,
-              left: 0,
-              width: "100vw",
-              height: "100vh",
-              zIndex: 9999,
-              display: "flex",
-              flexDirection: "column",
-              backdropFilter: "blur(30px)",
-              WebkitBackdropFilter: "blur(30px)",
-              backgroundColor: "var(--card-bg)",
-            }
-          : {}),
-      }}
-    >
-      {/* Top Header Panel */}
-      <div
+  const selectDevice = (device: WirelessDevice) => ({
+    role: "button" as const,
+    tabIndex: 0,
+    "aria-label": `Inspect ${device.name}`,
+    onClick: (e: React.MouseEvent<SVGGElement>) => {
+      e.stopPropagation();
+      setSelectedDevice(device);
+    },
+    onKeyDown: (e: React.KeyboardEvent<SVGGElement>) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        setSelectedDevice(device);
+      }
+    },
+    className: "topology-node",
+  });
+
+  const blueprintBackdrop = (
+    <>
+      <defs>
+        <pattern
+          id="wireless-blueprint-grid"
+          width="40"
+          height="40"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="2" cy="2" r="1.5" fill="var(--blueprint-dot)" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#wireless-blueprint-grid)" />
+    </>
+  );
+
+  const inspectorContent = selectedDevice ? (
+    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <p
         style={{
-          display: "flex",
-          borderBottom: "1px solid var(--border-color)",
-          backgroundColor: "var(--card-bg)",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
+          margin: 0,
+          color: "var(--text-main)",
+          fontSize: "0.86rem",
+          lineHeight: "1.55",
         }}
       >
-        <span
-          style={{
-            fontWeight: "bold",
-            fontSize: "0.9rem",
-            paddingLeft: "20px",
-            color: "var(--text-main)",
-          }}
-        >
-          Wireless Infrastructure Topology
-        </span>
-        <ExplorerFullscreenButton
-          isFullscreen={isFullscreen}
-          onToggle={() => setIsFullscreen(!isFullscreen)}
-        />
-      </div>
+        {selectedDevice.desc}
+      </p>
 
-      {/* Content wrapper */}
       <div
         style={{
-          padding: "20px",
-          ...(isFullscreen
-            ? {
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
-                overflow: "hidden",
-              }
-            : {}),
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gap: "18px",
         }}
       >
-        {/* Filter Pills */}
-        <div
-          style={{
-            marginBottom: "20px",
-            display: "flex",
-            gap: "10px",
-            flexWrap: "wrap",
-            justifyContent: "center",
-          }}
-        >
-          {[
-            { id: "ALL", label: "All Layers" },
-            { id: "INFRASTRUCTURE", label: "Infrastructure" },
-            { id: "VLANS", label: "VLANs & Trunks" },
-            { id: "CAPWAP", label: "CAPWAP Tunnels" },
-            { id: "802.1X", label: "802.1X Auth" },
-            { id: "PORTAL", label: "Guest Captive Portal" },
-          ].map((btn) => (
-            <button
-              key={btn.id}
-              onClick={() => {
-                setActiveFilter(btn.id as WirelessFilter);
-                setSelectedDevice(null);
-              }}
-              style={{
-                padding: "6px 14px",
-                borderRadius: "20px",
-                border: "1px solid var(--border-color)",
-                backgroundColor:
-                  activeFilter === btn.id ? "var(--node-blue)" : "var(--card-bg)",
-                color: activeFilter === btn.id ? "#fff" : "var(--text-muted)",
-                cursor: "pointer",
-                fontSize: "0.8rem",
-                transition: "all 0.2s",
-              }}
-            >
-              {btn.label}
-            </button>
-          ))}
-        </div>
-
-        {/* SVG Diagram Canvas */}
-        <div
-          style={{
-            position: "relative",
-            width: "100%",
-            height: isFullscreen ? "calc(100vh - 350px)" : "680px",
-            backgroundColor: "var(--bg-color)",
-            borderRadius: "8px",
-            border: "1px solid var(--border-color)",
-            overflow: "hidden",
-            ...(isFullscreen ? { flex: 1, minHeight: "250px" } : {}),
-          }}
-        >
-          <ExplorerZoomControls
-            onZoomIn={zoomIn}
-            onZoomOut={zoomOut}
-            onReset={resetZoom}
-          />
-
-          <svg
-            ref={svgRef}
-            width="100%"
-            height="100%"
-            viewBox="0 0 1600 1300"
+        <div>
+          <h4
             style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              cursor: isDragging ? "grabbing" : "grab",
-              touchAction,
+              margin: "0 0 8px 0",
+              fontSize: "0.72rem",
+              color: "var(--text-muted)",
+              textTransform: "uppercase",
+              letterSpacing: "0.04em",
             }}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            onClickCapture={handleClickCapture}
           >
-            {/* Background grid dots for diagram blueprint look */}
-            <defs>
-              <pattern
-                id="grid"
-                width="40"
-                height="40"
-                patternUnits="userSpaceOnUse"
-              >
-                <circle cx="2" cy="2" r="1.5" fill="var(--bg-color)" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
-
-            <g
-              transform={`translate(${pan.x}, ${pan.y}) scale(${scale})`}
-              style={{
-                transformOrigin: "800px 650px",
-                transition: isDragging ? "none" : "transform 0.15s ease-out",
-              }}
-            >
-              {/* Proxmox Host Enclosure */}
-              <rect
-                x="20"
-                y="355"
-                width="1239"
-                height="903"
-                rx="12"
-                fill="none"
-                stroke="var(--text-muted)"
-                strokeWidth="2.5"
-                strokeDasharray="6,6"
+            Interfaces &amp; IPs
+          </h4>
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            {selectedDevice.interfaces.map((inf, i) => (
+              <div
+                key={i}
                 style={{
-                  opacity: getOpacity("other", "vmbr0") === 1 ? 0.45 : 0.15,
-                  transition: "opacity 0.3s",
-                }}
-              />
-              <text
-                x="639.5"
-                y="376"
-                fill="var(--text-muted)"
-                textAnchor="middle"
-                style={{
-                  fontSize: "14px",
-                  fontWeight: "bold",
-                  letterSpacing: "1px",
-                  opacity: getOpacity("other", "vmbr0") === 1 ? 0.9 : 0.25,
-                  transition: "opacity 0.3s",
+                  backgroundColor: "var(--bg-color)",
+                  border: "1px solid var(--border-color)",
+                  padding: "8px 10px",
+                  borderRadius: "6px",
+                  fontSize: "0.82rem",
                 }}
               >
-                PROXMOX VE HYPERVISOR (HOST MACHINE)
-              </text>
-
-              {/* vmbr1 Bridge inside Proxmox */}
-              <g
-                style={{
-                  opacity: getOpacity("other", "vmbr1"),
-                  transition: "opacity 0.3s",
-                }}
-              >
-                <rect
-                  x="518"
-                  y="380"
-                  width="237"
-                  height="78"
-                  rx="6"
-                  fill="var(--card-bg)"
-                  stroke="var(--text-muted)"
-                  strokeWidth="2"
-                />
-                <text
-                  x="636.5"
-                  y="422"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="12"
-                  fontWeight="bold"
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: "8px",
+                    flexWrap: "wrap",
+                    fontWeight: 600,
+                    marginBottom: "2px",
+                  }}
                 >
-                  vmbr1 Bridge
-                </text>
-              </g>
-
-              {/* vmbr0 Bridge inside Proxmox */}
-              <g
-                style={{
-                  opacity: getOpacity("other", "vmbr0"),
-                  transition: "opacity 0.3s",
-                }}
-              >
-                <rect
-                  x="955"
-                  y="593"
-                  width="251"
-                  height="78"
-                  rx="6"
-                  fill="var(--card-bg)"
-                  stroke="var(--text-muted)"
-                  strokeWidth="2"
-                />
-                <text
-                  x="1080.5"
-                  y="635"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="12"
-                  fontWeight="bold"
-                >
-                  vmbr0 Bridge
-                </text>
-              </g>
-
-              {/* Main Enclosures / VM Container Boxes */}
-              {/* WLC VM Box */}
-              <g
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${wirelessDevices[4].name}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedDevice(wirelessDevices[4]);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedDevice(wirelessDevices[4]);
-                  }
-                }}
-                style={{
-                  cursor: "pointer",
-                  opacity: getOpacity("device", "wlc"),
-                  transition: "opacity 0.3s",
-                }}
-                className="interactive-node"
-              >
-                <rect
-                  x="66"
-                  y="556"
-                  width="329"
-                  height="391"
-                  rx="8"
-                  fill="var(--card-bg)"
-                  stroke={
-                    selectedDevice?.id === "wlc"
-                      ? "var(--text-main)"
-                      : "var(--node-blue)"
-                  }
-                  strokeWidth={selectedDevice?.id === "wlc" ? 3.5 : 2.5}
-                />
-                <text
-                  x="230.5"
-                  y="585"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="13"
-                  fontWeight="bold"
-                >
-                  Cisco 9800-CL WLC VM
-                </text>
-
-                {/* GigabitEthernet1 inside WLC */}
-                <g style={{ opacity: getOpacity("other", "ge1"), transition: "opacity 0.3s" }}>
-                  <rect
-                    x="179"
-                    y="605"
-                    width="180"
-                    height="54"
-                    rx="4"
-                    fill="var(--bg-color)"
-                    stroke="var(--node-blue)"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="269"
-                    y="637"
-                    textAnchor="middle"
-                    fill="var(--text-main)"
-                    fontSize="10.5"
-                    fontWeight="bold"
-                  >
-                    GigabitEthernet1
-                  </text>
-                </g>
-
-                {/* WLC Routing Engine inside WLC */}
-                <g style={{ opacity: getOpacity("other", "wlc_engine"), transition: "opacity 0.3s" }}>
-                  <circle
-                    cx="207"
-                    cy="840"
-                    r="70"
-                    fill="var(--bg-color)"
-                    stroke="var(--node-blue)"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="207"
-                    y="844"
-                    textAnchor="middle"
-                    fill="var(--text-main)"
-                    fontSize="11"
-                    fontWeight="bold"
-                  >
-                    WLC Routing
-                  </text>
-                </g>
-              </g>
-
-              {/* FreeRADIUS LXC Container Box */}
-              <g
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${wirelessDevices[5].name}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedDevice(wirelessDevices[5]);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedDevice(wirelessDevices[5]);
-                  }
-                }}
-                style={{
-                  cursor: "pointer",
-                  opacity: getOpacity("device", "radius"),
-                  transition: "opacity 0.3s",
-                }}
-                className="interactive-node"
-              >
-                <rect
-                  x="414"
-                  y="733"
-                  width="321"
-                  height="500"
-                  rx="8"
-                  fill="var(--card-bg)"
-                  stroke={
-                    selectedDevice?.id === "radius"
-                      ? "var(--text-main)"
-                      : "var(--node-teal)"
-                  }
-                  strokeWidth={selectedDevice?.id === "radius" ? 3.5 : 2.5}
-                />
-                <text
-                  x="574.5"
-                  y="762"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="13"
-                  fontWeight="bold"
-                >
-                  FreeRADIUS LXC
-                </text>
-
-                {/* eth0 inside FreeRADIUS */}
-                <g style={{ opacity: getOpacity("other", "eth0"), transition: "opacity 0.3s" }}>
-                  <rect
-                    x="590"
-                    y="813"
-                    width="91"
-                    height="54"
-                    rx="4"
-                    fill="var(--bg-color)"
-                    stroke="var(--node-teal)"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="635.5"
-                    y="845"
-                    textAnchor="middle"
-                    fill="var(--text-main)"
-                    fontSize="10.5"
-                    fontWeight="bold"
-                  >
-                    eth0
-                  </text>
-                </g>
-
-                {/* FreeRADIUS Engine inside FreeRADIUS */}
-                <g style={{ opacity: getOpacity("other", "radius_engine"), transition: "opacity 0.3s" }}>
-                  <circle
-                    cx="595.5"
-                    cy="1127.5"
-                    r="70"
-                    fill="var(--bg-color)"
-                    stroke="var(--node-teal)"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="595.5"
-                    y="1131.5"
-                    textAnchor="middle"
-                    fill="var(--text-main)"
-                    fontSize="11"
-                    fontWeight="bold"
-                  >
-                    FreeRADIUS
-                  </text>
-                </g>
-              </g>
-
-              {/* OPNsense VM Box */}
-              <g
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${wirelessDevices[6].name}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedDevice(wirelessDevices[6]);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedDevice(wirelessDevices[6]);
-                  }
-                }}
-                style={{
-                  cursor: "pointer",
-                  opacity: getOpacity("device", "opnsense"),
-                  transition: "opacity 0.3s",
-                }}
-                className="interactive-node"
-              >
-                <rect
-                  x="756"
-                  y="733"
-                  width="475"
-                  height="500"
-                  rx="8"
-                  fill="var(--card-bg)"
-                  stroke={
-                    selectedDevice?.id === "opnsense"
-                      ? "var(--text-main)"
-                      : "var(--node-red)"
-                  }
-                  strokeWidth={selectedDevice?.id === "opnsense" ? 3.5 : 2.5}
-                />
-                <text
-                  x="993.5"
-                  y="762"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="13"
-                  fontWeight="bold"
-                >
-                  OPNsense VM
-                </text>
-
-                {/* vtnet0 inside OPNsense */}
-                <g style={{ opacity: getOpacity("other", "vtnet0"), transition: "opacity 0.3s" }}>
-                  <rect
-                    x="1002"
-                    y="813"
-                    width="158"
-                    height="54"
-                    rx="4"
-                    fill="var(--bg-color)"
-                    stroke="var(--node-red)"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="1081"
-                    y="845"
-                    textAnchor="middle"
-                    fill="var(--text-main)"
-                    fontSize="10.5"
-                    fontWeight="bold"
-                  >
-                    vtnet0 / NIC 1
-                  </text>
-                </g>
-
-                {/* vtnet1 inside OPNsense */}
-                <g style={{ opacity: getOpacity("other", "vtnet1"), transition: "opacity 0.3s" }}>
-                  <rect
-                    x="791"
-                    y="813"
-                    width="158"
-                    height="54"
-                    rx="4"
-                    fill="var(--bg-color)"
-                    stroke="var(--node-red)"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="870"
-                    y="845"
-                    textAnchor="middle"
-                    fill="var(--text-main)"
-                    fontSize="10.5"
-                    fontWeight="bold"
-                  >
-                    vtnet1 / NIC 2
-                  </text>
-                </g>
-
-                {/* OPT1 Bridge inside OPNsense */}
-                <g style={{ opacity: getOpacity("other", "opt1"), transition: "opacity 0.3s" }}>
-                  <circle
-                    cx="889.5"
-                    cy="1126.5"
-                    r="48"
-                    fill="var(--bg-color)"
-                    stroke="var(--node-red)"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="889.5"
-                    y="1130"
-                    textAnchor="middle"
-                    fill="var(--text-main)"
-                    fontSize="10"
-                    fontWeight="bold"
-                  >
-                    OPT1 Bridge
-                  </text>
-                </g>
-
-                {/* VLAN Subnet Gateways inside OPNsense */}
-                <g style={{ opacity: getOpacity("other", "vlan_gateways"), transition: "opacity 0.3s" }}>
-                  <rect
-                    x="1020"
-                    y="1096"
-                    width="175"
-                    height="63"
-                    rx="4"
-                    fill="var(--bg-color)"
-                    stroke="var(--node-red)"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="1107.5"
-                    y="1131"
-                    textAnchor="middle"
-                    fill="var(--text-main)"
-                    fontSize="9.5"
-                    fontWeight="bold"
-                  >
-                    VLAN 100, 200, 300
-                  </text>
-                </g>
-              </g>
-
-              {/* Connections (Lines / Paths) */}
-              {wirelessLinks.map((link) => {
-                const opacity = getOpacity("link", link.id);
-                const active = opacity === 1;
-
-                return (
-                  <g
-                    key={link.id}
+                  <span style={{ color: "var(--text-main)" }}>{inf.name}</span>
+                  <span
                     style={{
-                      opacity: opacity,
-                      transition: "opacity 0.3s",
+                      color: selectedDevice.color,
+                      fontFamily: "var(--font-mono), monospace",
+                      fontSize: "0.78rem",
                     }}
                   >
-                    <path
-                      d={link.pathData}
-                      stroke={link.color || "var(--text-main)"}
-                      strokeWidth={active ? "3.5" : "2"}
-                      fill="none"
-                      strokeDasharray={link.dashed ? "6,6" : "none"}
-                    />
-                    {link.label && active && (
-                      <text
-                        x={getLinkLabelCoords(link.id).x}
-                        y={getLinkLabelCoords(link.id).y}
-                        fill={link.color || "var(--text-main)"}
-                        textAnchor={
-                          link.id === "client-ap" ||
-                          link.id === "switch-cyberswitch" ||
-                          link.id === "vtnet0-vlan_gateways"
-                            ? "start"
-                            : link.id === "ap-wlc_engine" ||
-                                link.id === "wlc_engine-radius_engine"
-                              ? "end"
-                              : "middle"
-                        }
-                        style={{ fontSize: "15px", fontWeight: "bold" }}
-                      >
-                        {link.label}
-                      </text>
-                    )}
-                  </g>
-                );
-              })}
-
-              {/* Devices clickable interactive layers */}
-              {/* Client Device Node */}
-              <g
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${wirelessDevices[0].name}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedDevice(wirelessDevices[0]);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedDevice(wirelessDevices[0]);
-                  }
-                }}
-                style={{
-                  cursor: "pointer",
-                  opacity: getOpacity("device", "client"),
-                  transition: "opacity 0.3s",
-                }}
-                className="interactive-node"
-              >
-                <circle
-                  cx="781.5"
-                  cy="74.5"
-                  r="54.5"
-                  fill="var(--card-bg)"
-                  stroke={
-                    selectedDevice?.id === "client"
-                      ? "var(--text-main)"
-                      : "var(--node-purple)"
-                  }
-                  strokeWidth={selectedDevice?.id === "client" ? 3.5 : 2.5}
-                />
-                <text
-                  x="781.5"
-                  y="78.5"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="11.5"
-                  fontWeight="bold"
+                    {inf.ip}
+                  </span>
+                </div>
+                <div
+                  style={{ color: "var(--text-muted)", fontSize: "0.76rem" }}
                 >
-                  Client Device
-                </text>
-              </g>
-
-              {/* Cisco Access Point Node */}
-              <g
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${wirelessDevices[1].name}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedDevice(wirelessDevices[1]);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedDevice(wirelessDevices[1]);
-                  }
-                }}
-                style={{
-                  cursor: "pointer",
-                  opacity: getOpacity("device", "ap"),
-                  transition: "opacity 0.3s",
-                }}
-                className="interactive-node"
-              >
-                <rect
-                  x="684"
-                  y="203"
-                  width="196"
-                  height="54"
-                  rx="6"
-                  fill="var(--card-bg)"
-                  stroke={
-                    selectedDevice?.id === "ap"
-                      ? "var(--text-main)"
-                      : "var(--node-cyan)"
-                  }
-                  strokeWidth={selectedDevice?.id === "ap" ? 3.5 : 2.5}
-                />
-                <text
-                  x="782"
-                  y="234.5"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="12"
-                  fontWeight="bold"
-                >
-                  Cisco AP
-                </text>
-              </g>
-
-              {/* Physical Switch Node */}
-              <g
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${wirelessDevices[2].name}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedDevice(wirelessDevices[2]);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedDevice(wirelessDevices[2]);
-                  }
-                }}
-                style={{
-                  cursor: "pointer",
-                  opacity: getOpacity("device", "switch"),
-                  transition: "opacity 0.3s",
-                }}
-                className="interactive-node"
-              >
-                <rect
-                  x="1303"
-                  y="392"
-                  width="242"
-                  height="54"
-                  rx="6"
-                  fill="var(--card-bg)"
-                  stroke={
-                    selectedDevice?.id === "switch"
-                      ? "var(--text-main)"
-                      : "var(--node-sky)"
-                  }
-                  strokeWidth={selectedDevice?.id === "switch" ? 3.5 : 2.5}
-                />
-                <text
-                  x="1424"
-                  y="423.5"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="12"
-                  fontWeight="bold"
-                >
-                  Managed Switch
-                </text>
-              </g>
-
-              {/* Cyberswitch Node */}
-              <g
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect ${wirelessDevices[3].name}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedDevice(wirelessDevices[3]);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedDevice(wirelessDevices[3]);
-                  }
-                }}
-                style={{
-                  cursor: "pointer",
-                  opacity: getOpacity("device", "cyberswitch"),
-                  transition: "opacity 0.3s",
-                }}
-                className="interactive-node"
-              >
-                <rect
-                  x="1294"
-                  y="581"
-                  width="260"
-                  height="102"
-                  rx="6"
-                  fill="var(--card-bg)"
-                  stroke={
-                    selectedDevice?.id === "cyberswitch"
-                      ? "var(--text-main)"
-                      : "var(--node-orange)"
-                  }
-                  strokeWidth={selectedDevice?.id === "cyberswitch" ? 3.5 : 2.5}
-                />
-                <text
-                  x="1424"
-                  y="622"
-                  textAnchor="middle"
-                  fill="var(--text-main)"
-                  fontSize="12.5"
-                  fontWeight="bold"
-                >
-                  Cyberswitch
-                </text>
-                <text
-                  x="1424"
-                  y="642"
-                  textAnchor="middle"
-                  fill="var(--text-muted)"
-                  fontSize="10"
-                >
-                  Instructor Gateway / Internet
-                </text>
-              </g>
-            </g>
-          </svg>
+                  {inf.desc}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Details Panel below SVG Map */}
-        <div
-          style={{
-            marginTop: "15px",
-            minHeight: "140px",
-            padding: "16px",
-            backgroundColor: "var(--bg-color)",
-            borderRadius: "8px",
-            border: "1px solid var(--border-color)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "12px",
-            ...(isFullscreen
-              ? {
-                  maxHeight: "200px",
-                  overflowY: "auto",
-                }
-              : {}),
-          }}
-        >
-          {selectedDevice ? (
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
-                animation: "fadeIn 0.3s ease",
-              }}
-            >
-              <div>
-                <h4
-                  style={{
-                    margin: 0,
-                    color: selectedDevice.color,
-                    fontSize: "1.05rem",
-                    fontWeight: "bold",
-                  }}
-                >
-                  {selectedDevice.name} Details
-                </h4>
-                <div
-                  style={{ display: "flex", gap: "5px", marginTop: "6px", flexWrap: "wrap" }}
-                >
-                  {selectedDevice.filters.map((f) => (
-                    <span
-                      key={f}
-                      style={{
-                        fontSize: "0.6rem",
-                        padding: "2px 6px",
-                        backgroundColor: "#333",
-                        borderRadius: "10px",
-                        color: "#fff",
-                        fontWeight: "bold",
-                      }}
-                    >
-                      {f}
-                    </span>
-                  ))}
-                </div>
-                <p
-                  style={{
-                    margin: "8px 0 0 0",
-                    color: "var(--text-main)",
-                    fontSize: "0.85rem",
-                    lineHeight: "1.5",
-                  }}
-                >
-                  {selectedDevice.desc}
-                </p>
-              </div>
-
+        <div>
+          <h4
+            style={{
+              margin: "0 0 8px 0",
+              fontSize: "0.72rem",
+              color: "var(--text-muted)",
+              textTransform: "uppercase",
+              letterSpacing: "0.04em",
+            }}
+          >
+            Parameters &amp; Configurations
+          </h4>
+          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            {selectedDevice.config.map((conf, i) => (
               <div
+                key={i}
                 style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "30px",
-                  marginTop: "4px",
+                  padding: "7px 10px",
+                  borderLeft: `2px solid ${selectedDevice.color}`,
+                  backgroundColor: "var(--bg-color)",
+                  borderRadius: "0 4px 4px 0",
+                  fontSize: "0.82rem",
+                  color: "var(--text-main)",
                 }}
               >
-                <div style={{ flex: "1 1 300px" }}>
-                  <h5
-                    style={{
-                      margin: "0 0 8px 0",
-                      fontSize: "0.75rem",
-                      color: "var(--text-main)",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.5px",
-                    }}
-                  >
-                    Interfaces & IPs
-                  </h5>
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "8px",
-                    }}
-                  >
-                    {selectedDevice.interfaces.map((inf, i) => (
-                      <div
-                        key={i}
-                        style={{
-                          backgroundColor: "var(--bg-color)",
-                          border: "1px solid var(--border-color)",
-                          padding: "8px 12px",
-                          borderRadius: "6px",
-                          fontSize: "0.8rem",
-                        }}
-                      >
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            fontWeight: "bold",
-                            marginBottom: "2px",
-                          }}
-                        >
-                          <span style={{ color: "var(--text-main)" }}>{inf.name}</span>
-                          <span style={{ color: selectedDevice.color }}>
-                            {inf.ip}
-                          </span>
-                        </div>
-                        <div style={{ color: "var(--text-main)", fontSize: "0.75rem" }}>
-                          {inf.desc}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div style={{ flex: "2 1 400px" }}>
-                  <h5
-                    style={{
-                      margin: "0 0 8px 0",
-                      fontSize: "0.75rem",
-                      color: "var(--text-main)",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.5px",
-                    }}
-                  >
-                    Parameters & Configurations
-                  </h5>
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "6px",
-                    }}
-                  >
-                    {selectedDevice.config.map((conf, i) => (
-                      <div
-                        key={i}
-                        style={{
-                          padding: "8px 12px",
-                          borderLeft: `3px solid ${selectedDevice.color}`,
-                          backgroundColor: "var(--bg-color)",
-                          borderRadius: "0 4px 4px 0",
-                          fontSize: "0.8rem",
-                          color: "var(--text-main)",
-                        }}
-                      >
-                        {conf}
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                {conf}
               </div>
-            </div>
-          ) : (
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                height: "100px",
-                color: "var(--text-main)",
-                fontSize: "0.9rem",
-              }}
-            >
-              Click on any component in the topology map above to inspect its
-              interface parameters, subnets, and active configurations.
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .interactive-node:hover rect,
-        .interactive-node:hover circle {
-          filter: brightness(1.3);
-        }
-        .pulse-path {
-          animation: dash 35s linear infinite;
-        }
-        @keyframes dash {
-          to {
-            stroke-dashoffset: -1000;
-          }
-        }
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </div>
+  ) : undefined;
+
+  return (
+    <TopologyExplorerShell
+      title="Wireless Infrastructure Topology"
+      filters={WIRELESS_FILTERS}
+      activeFilter={activeFilter}
+      onFilterChange={(id) => {
+        setActiveFilter(id as WirelessFilter);
+        setSelectedDevice(null);
+      }}
+      viewBox="0 0 1600 1300"
+      transformOrigin="800px 650px"
+      canvasHeight={660}
+      panZoomOptions={{ minScale: 0.3, maxScale: 2.5, zoomFactor: 0.05 }}
+      svgBackdrop={blueprintBackdrop}
+      hasSelection={selectedDevice !== null}
+      inspectorTitle={
+        selectedDevice ? `${selectedDevice.name} Details` : undefined
+      }
+      inspectorAccent={selectedDevice?.color}
+      inspectorTags={selectedDevice?.filters}
+      inspectorContent={inspectorContent}
+      emptyHint="Select any device in the topology map above to inspect its interface parameters, subnets, and configuration."
+      onClearSelection={() => setSelectedDevice(null)}
+    >
+      {/* Proxmox Host Enclosure */}
+      <rect
+        x="20"
+        y="355"
+        width="1239"
+        height="903"
+        rx="12"
+        fill="none"
+        stroke="var(--text-muted)"
+        strokeWidth="2.5"
+        strokeDasharray="6,6"
+        style={{
+          opacity: getOpacity("other", "vmbr0") === 1 ? 0.5 : 0.15,
+          transition: "opacity 0.2s",
+        }}
+      />
+      <text
+        x="639.5"
+        y="376"
+        fill="var(--text-main)"
+        textAnchor="middle"
+        style={{
+          fontSize: "16px",
+          fontWeight: 700,
+          letterSpacing: "1px",
+          opacity: getOpacity("other", "vmbr0") === 1 ? 0.9 : 0.25,
+          transition: "opacity 0.2s",
+        }}
+      >
+        PROXMOX VE HYPERVISOR (HOST MACHINE)
+      </text>
+
+      {/* vmbr1 Bridge inside Proxmox */}
+      <g
+        style={{
+          opacity: getOpacity("other", "vmbr1"),
+          transition: "opacity 0.2s",
+        }}
+      >
+        <rect
+          x="518"
+          y="380"
+          width="237"
+          height="78"
+          rx="6"
+          fill="var(--card-bg)"
+          stroke="var(--text-muted)"
+          strokeWidth="2"
+        />
+        <text
+          x="636.5"
+          y="424"
+          textAnchor="middle"
+          fill="var(--text-main)"
+          fontSize="15"
+          fontWeight="bold"
+        >
+          vmbr1 Bridge
+        </text>
+      </g>
+
+      {/* vmbr0 Bridge inside Proxmox */}
+      <g
+        style={{
+          opacity: getOpacity("other", "vmbr0"),
+          transition: "opacity 0.2s",
+        }}
+      >
+        <rect
+          x="955"
+          y="593"
+          width="251"
+          height="78"
+          rx="6"
+          fill="var(--card-bg)"
+          stroke="var(--text-muted)"
+          strokeWidth="2"
+        />
+        <text
+          x="1080.5"
+          y="637"
+          textAnchor="middle"
+          fill="var(--text-main)"
+          fontSize="15"
+          fontWeight="bold"
+        >
+          vmbr0 Bridge
+        </text>
+      </g>
+
+      {/* WLC VM Box */}
+      <g
+        {...selectDevice(wirelessDevices[4])}
+        style={{
+          cursor: "pointer",
+          opacity: getOpacity("device", "wlc"),
+          transition: "opacity 0.2s",
+        }}
+      >
+        <rect
+          x="66"
+          y="556"
+          width="329"
+          height="391"
+          rx="8"
+          fill="var(--card-bg)"
+          stroke={
+            selectedDevice?.id === "wlc"
+              ? "var(--heading-color)"
+              : "var(--node-blue)"
+          }
+          strokeWidth={selectedDevice?.id === "wlc" ? 3.5 : 2.5}
+        />
+        <text
+          x="230.5"
+          y="586"
+          textAnchor="middle"
+          fill="var(--text-main)"
+          fontSize="16"
+          fontWeight="bold"
+        >
+          Cisco 9800-CL WLC VM
+        </text>
+
+        <g
+          style={{
+            opacity: getOpacity("other", "ge1"),
+            transition: "opacity 0.2s",
+          }}
+        >
+          <rect
+            x="179"
+            y="605"
+            width="180"
+            height="54"
+            rx="4"
+            fill="var(--bg-color)"
+            stroke="var(--node-blue)"
+            strokeWidth="1.5"
+          />
+          <text
+            x="269"
+            y="637"
+            textAnchor="middle"
+            fill="var(--text-main)"
+            fontSize="13.5"
+            fontWeight="bold"
+          >
+            GigabitEthernet1
+          </text>
+        </g>
+
+        <g
+          style={{
+            opacity: getOpacity("other", "wlc_engine"),
+            transition: "opacity 0.2s",
+          }}
+        >
+          <circle
+            cx="207"
+            cy="840"
+            r="70"
+            fill="var(--bg-color)"
+            stroke="var(--node-blue)"
+            strokeWidth="1.5"
+          />
+          <text
+            x="207"
+            y="845"
+            textAnchor="middle"
+            fill="var(--text-main)"
+            fontSize="14"
+            fontWeight="bold"
+          >
+            WLC Routing
+          </text>
+        </g>
+      </g>
+
+      {/* FreeRADIUS LXC Container Box */}
+      <g
+        {...selectDevice(wirelessDevices[5])}
+        style={{
+          cursor: "pointer",
+          opacity: getOpacity("device", "radius"),
+          transition: "opacity 0.2s",
+        }}
+      >
+        <rect
+          x="414"
+          y="733"
+          width="321"
+          height="500"
+          rx="8"
+          fill="var(--card-bg)"
+          stroke={
+            selectedDevice?.id === "radius"
+              ? "var(--heading-color)"
+              : "var(--node-teal)"
+          }
+          strokeWidth={selectedDevice?.id === "radius" ? 3.5 : 2.5}
+        />
+        <text
+          x="574.5"
+          y="763"
+          textAnchor="middle"
+          fill="var(--text-main)"
+          fontSize="16"
+          fontWeight="bold"
+        >
+          FreeRADIUS LXC
+        </text>
+
+        <g
+          style={{
+            opacity: getOpacity("other", "eth0"),
+            transition: "opacity 0.2s",
+          }}
+        >
+          <rect
+            x="590"
+            y="813"
+            width="91"
+            height="54"
+            rx="4"
+            fill="var(--bg-color)"
+            stroke="var(--node-teal)"
+            strokeWidth="1.5"
+          />
+          <text
+            x="635.5"
+            y="845"
+            textAnchor="middle"
+            fill="var(--text-main)"
+            fontSize="14"
+            fontWeight="bold"
+          >
+            eth0
+          </text>
+        </g>
+
+        <g
+          style={{
+            opacity: getOpacity("other", "radius_engine"),
+            transition: "opacity 0.2s",
+          }}
+        >
+          <circle
+            cx="595.5"
+            cy="1127.5"
+            r="70"
+            fill="var(--bg-color)"
+            stroke="var(--node-teal)"
+            strokeWidth="1.5"
+          />
+          <text
+            x="595.5"
+            y="1132"
+            textAnchor="middle"
+            fill="var(--text-main)"
+            fontSize="14"
+            fontWeight="bold"
+          >
+            FreeRADIUS
+          </text>
+        </g>
+      </g>
+
+      {/* OPNsense VM Box */}
+      <g
+        {...selectDevice(wirelessDevices[6])}
+        style={{
+          cursor: "pointer",
+          opacity: getOpacity("device", "opnsense"),
+          transition: "opacity 0.2s",
+        }}
+      >
+        <rect
+          x="756"
+          y="733"
+          width="475"
+          height="500"
+          rx="8"
+          fill="var(--card-bg)"
+          stroke={
+            selectedDevice?.id === "opnsense"
+              ? "var(--heading-color)"
+              : "var(--node-red)"
+          }
+          strokeWidth={selectedDevice?.id === "opnsense" ? 3.5 : 2.5}
+        />
+        <text
+          x="993.5"
+          y="763"
+          textAnchor="middle"
+          fill="var(--text-main)"
+          fontSize="16"
+          fontWeight="bold"
+        >
+          OPNsense VM
+        </text>
+
+        <g
+          style={{
+            opacity: getOpacity("other", "vtnet0"),
+            transition: "opacity 0.2s",
+          }}
+        >
+          <rect
+            x="1002"
+            y="813"
+            width="158"
+            height="54"
+            rx="4"
+            fill="var(--bg-color)"
+            stroke="var(--node-red)"
+            strokeWidth="1.5"
+          />
+          <text
+            x="1081"
+            y="845"
+            textAnchor="middle"
+            fill="var(--text-main)"
+            fontSize="13.5"
+            fontWeight="bold"
+          >
+            vtnet0 / NIC 1
+          </text>
+        </g>
+
+        <g
+          style={{
+            opacity: getOpacity("other", "vtnet1"),
+            transition: "opacity 0.2s",
+          }}
+        >
+          <rect
+            x="791"
+            y="813"
+            width="158"
+            height="54"
+            rx="4"
+            fill="var(--bg-color)"
+            stroke="var(--node-red)"
+            strokeWidth="1.5"
+          />
+          <text
+            x="870"
+            y="845"
+            textAnchor="middle"
+            fill="var(--text-main)"
+            fontSize="13.5"
+            fontWeight="bold"
+          >
+            vtnet1 / NIC 2
+          </text>
+        </g>
+
+        <g
+          style={{
+            opacity: getOpacity("other", "opt1"),
+            transition: "opacity 0.2s",
+          }}
+        >
+          <circle
+            cx="889.5"
+            cy="1126.5"
+            r="48"
+            fill="var(--bg-color)"
+            stroke="var(--node-red)"
+            strokeWidth="1.5"
+          />
+          <text
+            x="889.5"
+            y="1131"
+            textAnchor="middle"
+            fill="var(--text-main)"
+            fontSize="12.5"
+            fontWeight="bold"
+          >
+            OPT1 Bridge
+          </text>
+        </g>
+
+        <g
+          style={{
+            opacity: getOpacity("other", "vlan_gateways"),
+            transition: "opacity 0.2s",
+          }}
+        >
+          <rect
+            x="1020"
+            y="1096"
+            width="175"
+            height="63"
+            rx="4"
+            fill="var(--bg-color)"
+            stroke="var(--node-red)"
+            strokeWidth="1.5"
+          />
+          <text
+            x="1107.5"
+            y="1132"
+            textAnchor="middle"
+            fill="var(--text-main)"
+            fontSize="13"
+            fontWeight="bold"
+          >
+            VLAN 100, 200, 300
+          </text>
+        </g>
+      </g>
+
+      {/* Connections */}
+      {wirelessLinks.map((link) => {
+        const opacity = getOpacity("link", link.id);
+        const active = opacity === 1;
+
+        return (
+          <g
+            key={link.id}
+            style={{
+              opacity,
+              transition: "opacity 0.2s",
+            }}
+          >
+            <path
+              d={link.pathData}
+              stroke={link.color || "var(--text-main)"}
+              strokeWidth={active ? "3.5" : "2"}
+              fill="none"
+              strokeDasharray={link.dashed ? "6,6" : "none"}
+            />
+            {link.label && active && (
+              <text
+                x={getLinkLabelCoords(link.id).x}
+                y={getLinkLabelCoords(link.id).y}
+                fill={link.color || "var(--text-main)"}
+                textAnchor={
+                  link.id === "client-ap" ||
+                  link.id === "switch-cyberswitch" ||
+                  link.id === "vtnet0-vlan_gateways"
+                    ? "start"
+                    : link.id === "ap-wlc_engine" ||
+                        link.id === "wlc_engine-radius_engine"
+                      ? "end"
+                      : "middle"
+                }
+                style={{ fontSize: "15.5px", fontWeight: 700 }}
+              >
+                {link.label}
+              </text>
+            )}
+          </g>
+        );
+      })}
+
+      {/* Client Device Node */}
+      <g
+        {...selectDevice(wirelessDevices[0])}
+        style={{
+          cursor: "pointer",
+          opacity: getOpacity("device", "client"),
+          transition: "opacity 0.2s",
+        }}
+      >
+        <circle
+          cx="781.5"
+          cy="74.5"
+          r="54.5"
+          fill="var(--card-bg)"
+          stroke={
+            selectedDevice?.id === "client"
+              ? "var(--heading-color)"
+              : "var(--node-purple)"
+          }
+          strokeWidth={selectedDevice?.id === "client" ? 3.5 : 2.5}
+        />
+        <text
+          x="781.5"
+          y="79"
+          textAnchor="middle"
+          fill="var(--text-main)"
+          fontSize="13.5"
+          fontWeight="bold"
+        >
+          Client Device
+        </text>
+      </g>
+
+      {/* Cisco Access Point Node */}
+      <g
+        {...selectDevice(wirelessDevices[1])}
+        style={{
+          cursor: "pointer",
+          opacity: getOpacity("device", "ap"),
+          transition: "opacity 0.2s",
+        }}
+      >
+        <rect
+          x="684"
+          y="203"
+          width="196"
+          height="54"
+          rx="6"
+          fill="var(--card-bg)"
+          stroke={
+            selectedDevice?.id === "ap"
+              ? "var(--heading-color)"
+              : "var(--node-cyan)"
+          }
+          strokeWidth={selectedDevice?.id === "ap" ? 3.5 : 2.5}
+        />
+        <text
+          x="782"
+          y="235"
+          textAnchor="middle"
+          fill="var(--text-main)"
+          fontSize="15"
+          fontWeight="bold"
+        >
+          Cisco AP
+        </text>
+      </g>
+
+      {/* Physical Switch Node */}
+      <g
+        {...selectDevice(wirelessDevices[2])}
+        style={{
+          cursor: "pointer",
+          opacity: getOpacity("device", "switch"),
+          transition: "opacity 0.2s",
+        }}
+      >
+        <rect
+          x="1303"
+          y="392"
+          width="242"
+          height="54"
+          rx="6"
+          fill="var(--card-bg)"
+          stroke={
+            selectedDevice?.id === "switch"
+              ? "var(--heading-color)"
+              : "var(--node-sky)"
+          }
+          strokeWidth={selectedDevice?.id === "switch" ? 3.5 : 2.5}
+        />
+        <text
+          x="1424"
+          y="424"
+          textAnchor="middle"
+          fill="var(--text-main)"
+          fontSize="15"
+          fontWeight="bold"
+        >
+          Managed Switch
+        </text>
+      </g>
+
+      {/* Cyberswitch Node */}
+      <g
+        {...selectDevice(wirelessDevices[3])}
+        style={{
+          cursor: "pointer",
+          opacity: getOpacity("device", "cyberswitch"),
+          transition: "opacity 0.2s",
+        }}
+      >
+        <rect
+          x="1294"
+          y="581"
+          width="260"
+          height="102"
+          rx="6"
+          fill="var(--card-bg)"
+          stroke={
+            selectedDevice?.id === "cyberswitch"
+              ? "var(--heading-color)"
+              : "var(--node-orange)"
+          }
+          strokeWidth={selectedDevice?.id === "cyberswitch" ? 3.5 : 2.5}
+        />
+        <text
+          x="1424"
+          y="622"
+          textAnchor="middle"
+          fill="var(--text-main)"
+          fontSize="15.5"
+          fontWeight="bold"
+        >
+          Cyberswitch
+        </text>
+        <text
+          x="1424"
+          y="645"
+          textAnchor="middle"
+          fill="var(--text-muted)"
+          fontSize="12.5"
+        >
+          Instructor Gateway / Internet
+        </text>
+      </g>
+    </TopologyExplorerShell>
   );
 }

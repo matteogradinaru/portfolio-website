@@ -343,7 +343,7 @@ export const lab7to9Data: TopologyData = {
       dashed: true,
       color: "var(--node-red)",
       curved: true,
-      curveOffset: 160,
+      curveOffset: 340,
       protocols: ["IPsec"],
     },
   ],
