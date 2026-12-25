@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Images, Network } from "lucide-react";
 import { PROJECTS } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
@@ -12,28 +13,30 @@ export const metadata: Metadata = {
 export default function Projects() {
   return (
     <section className="section">
-      <div style={{ textAlign: "left", marginBottom: "40px" }}>
+      <div style={{ textAlign: "left", marginBottom: "45px" }}>
         <h1
           className="section-title"
           style={{
             fontSize: "2.5rem",
-            marginBottom: "14px",
+            marginBottom: "20px",
             color: "var(--heading-color)",
           }}
         >
-          Projects
+          My Projects
         </h1>
         <p
-          className="prose-measure"
           style={{
-            fontSize: "1.1rem",
-            color: "var(--text-muted)",
-            lineHeight: "1.65",
+            fontSize: "1.15rem",
+            color: "var(--text-main)",
+            maxWidth: "700px",
+            lineHeight: "1.7",
           }}
         >
-          Selected networking, wireless, IoT/DevOps, and full-stack projects.
-          Open any project to inspect its architecture, interactive topology, or
-          UI.
+          Here is a selection of the projects I&apos;ve worked on. They cover
+          everything from setting up enterprise routing tables and configuring
+          secure wireless networks to building full-stack applications and
+          working with IoT devices. Click on any card below to read the details
+          or play around with the interactive topologies.
         </p>
       </div>
 
@@ -45,34 +48,47 @@ export default function Projects() {
               key={project.slug}
               href={project.link}
               className="project-card"
+              style={{ "--project-accent": project.color } as CSSProperties}
             >
               <div className="project-card-meta">
                 <span className="project-card-category">
+                  <span className="project-card-dot" aria-hidden="true" />
                   {project.specialization}
                 </span>
-                <span
-                  className={
-                    isInteractive
-                      ? "project-card-artifact project-card-artifact-interactive"
-                      : "project-card-artifact"
-                  }
-                >
-                  {project.artifact}
+                <span className="project-card-artifact">
+                  {isInteractive ? (
+                    <Network
+                      size={13}
+                      aria-hidden="true"
+                      className="project-card-artifact-icon"
+                    />
+                  ) : (
+                    <Images
+                      size={13}
+                      aria-hidden="true"
+                      className="project-card-artifact-icon"
+                    />
+                  )}
+                  <span>{project.artifact}</span>
                 </span>
               </div>
 
-              <div className="project-card-title-row">
-                <h2 className="project-card-title">{project.title}</h2>
-                <ArrowRight
-                  size={18}
-                  aria-hidden="true"
-                  className="project-card-arrow"
-                />
-              </div>
+              <h2 className="project-card-title">{project.title}</h2>
 
               <p className="project-card-desc">{project.desc}</p>
 
-              <div className="project-card-tech">{project.tags.join(" · ")}</div>
+              <div className="project-card-footer">
+                <div className="project-card-tags">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="project-card-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <span className="project-card-arrow-wrap" aria-hidden="true">
+                  <ArrowRight size={17} className="project-card-arrow" />
+                </span>
+              </div>
             </Link>
           );
         })}

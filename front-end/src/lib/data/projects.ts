@@ -17,7 +17,7 @@ export const PROJECTS: ProjectMeta[] = [
     artifact: "Interactive Topology",
     desc: "A hands-on network engineering project simulating a service provider backbone and enterprise network in GNS3. Integrates IS-IS core routing, BGP peerings, VRF isolation, and secure site-to-site IPsec tunnels.",
     tags: ["GNS3", "IS-IS", "BGP", "MPLS", "IPsec"],
-    color: "#0070f3",
+    color: "var(--node-cyan)",
     link: "/projects/advanced-enterprise-routing",
   },
   {
@@ -27,7 +27,7 @@ export const PROJECTS: ProjectMeta[] = [
     artifact: "Interactive Topology",
     desc: "Implementation of a secure, segmented wireless network running on virtualized Proxmox infrastructure. Integrates a physical Cisco AP, a virtual Cisco Catalyst WLC, FreeRADIUS 802.1X, and OPNsense firewall routing.",
     tags: ["Proxmox VE", "Cisco WLC", "FreeRADIUS", "OPNsense", "802.1X"],
-    color: "#2979ff",
+    color: "var(--node-blue)",
     link: "/projects/secure-enterprise-wireless",
   },
   {
@@ -37,7 +37,7 @@ export const PROJECTS: ProjectMeta[] = [
     artifact: "Web App · 5 Screenshots",
     desc: "A full-stack agile web application built for KU Leuven event coordinators. Features a chatbot-style registration flow, automated secure QR emails, and a live web check-in console with sound-alert scanner feedback.",
     tags: ["Spring Boot", "Java 21", "Next.js", "React 19", "ZXing QR"],
-    color: "#a07cf8",
+    color: "var(--node-purple)",
     link: "/projects/ku-leuven-event-registration",
   },
   {
@@ -47,7 +47,7 @@ export const PROJECTS: ProjectMeta[] = [
     artifact: "Interactive Topology",
     desc: "A collaborative robotics and systems integration project. Connects ESP32 telemetry sensors to containerized Next.js/Spring Boot servers deployed on OKD (OpenShift Distribution) via GitHub Actions CI/CD pipelines.",
     tags: ["ESP32", "WebSockets", "GitHub Actions", "OKD", "Docker"],
-    color: "#ffab40",
+    color: "var(--node-orange)",
     link: "/projects/autonomous-smart-firetruck",
   },
 ];
