@@ -1,12 +1,111 @@
-/* Crisp technical canvas with subtle dot grid */
+/* Subtle Ambient Radial-Gradient Mesh & Matte Grain */
 
-.bg-canvas {
+.bg-glow-container {
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   background-color: var(--bg-color);
-  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
   pointer-events: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.3s ease;
+}
+
+/* Micro-grain overlay to prevent 8-bit gradient banding */
+.bg-glow-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.38;
+  pointer-events: none;
+  will-change: transform;
+}
+
+[data-theme="dark"] .bg-blob {
+  mix-blend-mode: screen;
+  opacity: 0.32;
+}
+
+/* Soft pastel sky blue wash (top-left) */
+.blob-blue {
+  width: 85vw;
+  height: 85vw;
+  max-width: 1100px;
+  max-height: 1100px;
+  background: radial-gradient(circle, var(--blob-blue) 0%, transparent 68%);
+  top: -28vh;
+  left: -22vw;
+  animation: float-blue 42s infinite alternate ease-in-out;
+}
+
+/* Soft pastel lavender wash (bottom-right) */
+.blob-lavender {
+  width: 90vw;
+  height: 90vw;
+  max-width: 1200px;
+  max-height: 1200px;
+  background: radial-gradient(circle, var(--blob-lavender) 0%, transparent 68%);
+  bottom: -30vh;
+  right: -22vw;
+  animation: float-lavender 48s infinite alternate ease-in-out;
+}
+
+/* Soft warm apricot wash (mid-canvas) */
+.blob-pastel {
+  width: 70vw;
+  height: 70vw;
+  max-width: 950px;
+  max-height: 950px;
+  background: radial-gradient(circle, var(--blob-pastel) 0%, transparent 68%);
+  top: 22vh;
+  left: 20vw;
+  animation: float-pastel 44s infinite alternate ease-in-out;
+}
+
+@keyframes float-blue {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(48px, 32px) scale(1.06);
+  }
+  100% {
+    transform: translate(-24px, -16px) scale(0.96);
+  }
+}
+
+@keyframes float-lavender {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-42px, -48px) scale(0.94);
+  }
+  100% {
+    transform: translate(32px, 24px) scale(1.04);
+  }
+}
+
+@keyframes float-pastel {
+  0% {
+    transform: translate(0px, 0px) scale(0.96);
+  }
+  50% {
+    transform: translate(32px, -24px) scale(1.05);
+  }
+  100% {
+    transform: translate(-32px, 32px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-blob {
+    animation: none;
+  }
 }
