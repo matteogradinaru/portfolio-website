@@ -72,7 +72,7 @@ export default function Contact() {
           color: "var(--heading-color)",
         }}
       >
-        Contact
+        Let's Connect
       </h1>
       <p
         className="prose-measure"
@@ -80,11 +80,11 @@ export default function Contact() {
           marginBottom: "40px",
           fontSize: "1.15rem",
           lineHeight: "1.7",
-          color: "var(--text-muted)",
+          color: "var(--text-main)",
         }}
       >
-        Open to internships, IT-infrastructure roles, or a chat about networking
-        and systems.
+        The best projects start with a simple conversation. Find me on any of
+        the platforms below and let’s connect.
       </p>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
