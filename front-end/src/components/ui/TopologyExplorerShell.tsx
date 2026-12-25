@@ -29,7 +29,6 @@ interface TopologyExplorerShellProps {
     maxScale?: number;
     zoomFactor?: number;
   };
-  svgBackdrop?: ReactNode;
   children: ReactNode;
   hasSelection: boolean;
   inspectorTitle?: string;
@@ -53,7 +52,6 @@ export default function TopologyExplorerShell({
   transformOrigin,
   canvasHeight = 500,
   panZoomOptions,
-  svgBackdrop,
   children,
   hasSelection,
   inspectorTitle,
@@ -199,7 +197,6 @@ export default function TopologyExplorerShell({
               if (hasSelection) onClearSelection();
             }}
           >
-            {svgBackdrop}
             <g
               transform={`translate(${pan.x}, ${pan.y}) scale(${scale})`}
               style={{

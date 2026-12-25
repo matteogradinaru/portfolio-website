@@ -72,22 +72,6 @@ export default function WirelessExplorer() {
     className: "topology-node",
   });
 
-  const blueprintBackdrop = (
-    <>
-      <defs>
-        <pattern
-          id="wireless-blueprint-grid"
-          width="40"
-          height="40"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle cx="2" cy="2" r="1.5" fill="var(--blueprint-dot)" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#wireless-blueprint-grid)" />
-    </>
-  );
-
   const inspectorContent = selectedDevice ? (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
       <p
@@ -210,7 +194,6 @@ export default function WirelessExplorer() {
       transformOrigin="800px 650px"
       canvasHeight={660}
       panZoomOptions={{ minScale: 0.3, maxScale: 2.5, zoomFactor: 0.05 }}
-      svgBackdrop={blueprintBackdrop}
       hasSelection={selectedDevice !== null}
       inspectorTitle={
         selectedDevice ? `${selectedDevice.name} Details` : undefined
