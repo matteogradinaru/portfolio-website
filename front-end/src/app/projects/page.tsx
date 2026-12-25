@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
@@ -12,118 +12,70 @@ export const metadata: Metadata = {
 export default function Projects() {
   return (
     <section className="section">
-      <div style={{ textAlign: "left", marginBottom: "45px" }}>
+      <div style={{ textAlign: "left", marginBottom: "40px" }}>
         <h1
           className="section-title"
           style={{
             fontSize: "2.5rem",
-            marginBottom: "20px",
+            marginBottom: "14px",
             color: "var(--heading-color)",
           }}
         >
-          My Projects
+          Projects
         </h1>
         <p
+          className="prose-measure"
           style={{
-            fontSize: "1.15rem",
-            color: "var(--text-main)",
-            maxWidth: "700px",
-            lineHeight: "1.7",
+            fontSize: "1.1rem",
+            color: "var(--text-muted)",
+            lineHeight: "1.65",
           }}
         >
-          Here is a selection of the projects I've worked on. They cover
-          everything from setting up enterprise routing tables and configuring
-          secure wireless networks to building full-stack applications and
-          working with IoT devices. Click on any card below to read the details
-          or play around with the interactive topologies.
+          Selected networking, wireless, IoT/DevOps, and full-stack projects.
+          Open any project to inspect its architecture, interactive topology, or
+          UI.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {PROJECTS.map((project) => (
-          <div
-            key={project.slug}
-            className="contact-card project-card"
-            style={{ "--project-accent": project.color } as CSSProperties}
-          >
-            {/* Specialization Badge */}
-            <div style={{ marginBottom: "12px" }}>
-              <span
-                style={{
-                  fontSize: "0.75rem",
-                  fontWeight: "bold",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.5px",
-                  color: project.color,
-                  backgroundColor: `${project.color}15`,
-                  padding: "4px 10px",
-                  borderRadius: "20px",
-                }}
-              >
-                {project.specialization}
-              </span>
-            </div>
-
-            {/* Project Title */}
-            <h3
-              style={{
-                fontSize: "1.3rem",
-                fontWeight: "bold",
-                marginBottom: "12px",
-                lineHeight: "1.4",
-                color: "var(--heading-color)",
-              }}
+        {PROJECTS.map((project) => {
+          const isInteractive = project.artifact === "Interactive Topology";
+          return (
+            <Link
+              key={project.slug}
+              href={project.link}
+              className="project-card"
             >
-              {project.title}
-            </h3>
-
-            {/* Description */}
-            <p
-              style={{
-                color: "var(--text-muted)",
-                fontSize: "0.95rem",
-                lineHeight: "1.6",
-                marginBottom: "20px",
-                flexGrow: 1,
-              }}
-            >
-              {project.desc}
-            </p>
-
-            {/* Technology Tags */}
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "6px",
-                marginBottom: "24px",
-              }}
-            >
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  style={{
-                    fontSize: "0.75rem",
-                    color: "var(--text-muted)",
-                    backgroundColor: "var(--bg-color)",
-                    padding: "3px 8px",
-                    borderRadius: "4px",
-                    border: `1px solid ${project.color}60`,
-                  }}
-                >
-                  {tag}
+              <div className="project-card-meta">
+                <span className="project-card-category">
+                  {project.specialization}
                 </span>
-              ))}
-            </div>
+                <span
+                  className={
+                    isInteractive
+                      ? "project-card-artifact project-card-artifact-interactive"
+                      : "project-card-artifact"
+                  }
+                >
+                  {project.artifact}
+                </span>
+              </div>
 
-            {/* Link Button */}
-            <div>
-              <Link href={project.link} className="project-cta-link">
-                View Project Details
-              </Link>
-            </div>
-          </div>
-        ))}
+              <div className="project-card-title-row">
+                <h2 className="project-card-title">{project.title}</h2>
+                <ArrowRight
+                  size={18}
+                  aria-hidden="true"
+                  className="project-card-arrow"
+                />
+              </div>
+
+              <p className="project-card-desc">{project.desc}</p>
+
+              <div className="project-card-tech">{project.tags.join(" · ")}</div>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
