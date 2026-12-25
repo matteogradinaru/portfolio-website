@@ -52,7 +52,6 @@ export default function Projects() {
             >
               <div className="project-card-meta">
                 <span className="project-card-category">
-                  <span className="project-card-dot" aria-hidden="true" />
                   {project.specialization}
                 </span>
                 <span className="project-card-artifact">
@@ -86,7 +85,14 @@ export default function Projects() {
                   ))}
                 </div>
                 <span className="project-card-arrow-wrap" aria-hidden="true">
-                  <ArrowRight size={17} className="project-card-arrow" />
+                  <ArrowRight
+                    size={16}
+                    className="project-card-arrow project-card-arrow-primary"
+                  />
+                  <ArrowRight
+                    size={16}
+                    className="project-card-arrow project-card-arrow-secondary"
+                  />
                 </span>
               </div>
             </Link>
