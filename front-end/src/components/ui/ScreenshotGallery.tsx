@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 export interface ScreenshotItem {
   src: string;
@@ -80,12 +81,12 @@ export default function ScreenshotGallery({
                 bottom: 0,
                 left: 0,
                 right: 0,
-                background: "rgba(0,0,0,0.85)",
+                background: "rgba(0,0,0,0.8)",
                 color: "#fff",
                 padding: "6px 10px",
                 fontSize: "0.75rem",
                 textAlign: "center",
-                borderTop: "1px solid #222",
+                borderTop: "1px solid rgba(255, 255, 255, 0.18)",
               }}
             >
               {img.title}
@@ -106,7 +107,7 @@ export default function ScreenshotGallery({
             left: 0,
             width: "100vw",
             height: "100vh",
-            backgroundColor: "rgba(0,0,0,0.85)",
+            backgroundColor: "rgba(0,0,0,0.88)",
             zIndex: 10000,
             display: "flex",
             alignItems: "center",
@@ -125,18 +126,22 @@ export default function ScreenshotGallery({
               position: "absolute",
               top: "20px",
               right: "20px",
-              background: "rgba(0,0,0,0.5)",
-              border: "1px solid #444",
-              borderRadius: "4px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "rgba(0,0,0,0.55)",
+              border: "1px solid rgba(255, 255, 255, 0.18)",
+              borderRadius: "6px",
               color: "#fff",
               fontSize: "0.9rem",
-              padding: "8px 16px",
+              padding: "8px 14px",
               cursor: "pointer",
               fontWeight: "600",
               zIndex: 10002,
             }}
           >
-            ✕ Close (Esc)
+            <X size={16} aria-hidden="true" />
+            <span>Close (Esc)</span>
           </button>
 
           <button
@@ -152,7 +157,7 @@ export default function ScreenshotGallery({
               );
             }}
           >
-            ⟨
+            <ChevronLeft size={24} aria-hidden="true" />
           </button>
 
           <div
@@ -178,7 +183,7 @@ export default function ScreenshotGallery({
                 height: "auto",
                 borderRadius: "8px",
                 boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
-                border: "1px solid #333",
+                border: "1px solid rgba(255, 255, 255, 0.18)",
               }}
             />
             <div
@@ -187,9 +192,10 @@ export default function ScreenshotGallery({
                 color: "#fff",
                 fontSize: "0.9rem",
                 fontWeight: "500",
-                backgroundColor: "rgba(0,0,0,0.6)",
+                backgroundColor: "rgba(0,0,0,0.65)",
+                border: "1px solid rgba(255, 255, 255, 0.18)",
                 padding: "6px 12px",
-                borderRadius: "4px",
+                borderRadius: "6px",
               }}
             >
               {screenshots[activeIdx].title} ({activeIdx + 1} /{" "}
@@ -208,7 +214,7 @@ export default function ScreenshotGallery({
               );
             }}
           >
-            ⟩
+            <ChevronRight size={24} aria-hidden="true" />
           </button>
         </div>
       )}

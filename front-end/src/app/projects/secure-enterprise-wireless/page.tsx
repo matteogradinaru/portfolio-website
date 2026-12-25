@@ -37,6 +37,7 @@ export default function SecureEnterpriseWireless() {
       </p>
 
       <div
+        className="prose-measure"
         style={{
           color: "var(--text-main)",
           fontSize: "1.05rem",
@@ -63,85 +64,65 @@ export default function SecureEnterpriseWireless() {
       </div>
 
       <div style={{ margin: "40px 0" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "10px", color: "var(--heading-color)" }}>
-          Interactive Wireless Topology Explorer
+        <h2
+          style={{
+            fontSize: "1.5rem",
+            marginBottom: "8px",
+            color: "var(--heading-color)",
+          }}
+        >
+          Wireless Topology
         </h2>
-        <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", marginBottom: "15px" }}>
-          Explore the integration between virtual hypervisors and physical
-          network hardware. Click on the devices or filter by layer to inspect
-          configurations.
+        <p
+          style={{
+            color: "var(--text-muted)",
+            fontSize: "0.92rem",
+            marginBottom: "12px",
+          }}
+        >
+          Filter by layer or select a device to inspect VLANs, CAPWAP, 802.1X,
+          and firewall configuration.
         </p>
         <WirelessExplorer />
       </div>
 
       <div
         style={{
-          marginTop: "40px",
+          marginTop: "44px",
           borderTop: "1px solid var(--border-color)",
           paddingTop: "30px",
         }}
       >
-        <h3 style={{ marginBottom: "15px", color: "var(--heading-color)" }}>Key Implementation Details</h3>
-        <ul
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "15px",
-            padding: 0,
-          }}
-        >
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>Cisco Catalyst WLC (9800-CL)</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+        <h3 style={{ marginBottom: "22px", color: "var(--heading-color)" }}>
+          Key Implementation Details
+        </h3>
+        <ul className="highlights-grid">
+          <li className="highlight-item">
+            <strong className="highlight-title">
+              Cisco Catalyst WLC (9800-CL)
+            </strong>
+            <p className="highlight-desc">
               Configured profile policies, RF tags, and AP join profiles using
               DHCP Option 43 overrides for CAPWAP discovery.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>FreeRADIUS (802.1X)</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">FreeRADIUS (802.1X)</strong>
+            <p className="highlight-desc">
               Deployed FreeRADIUS inside a Linux LXC container, configuring
               clients and authentication profiles for EAP security protocols.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>Firewall & Gateways</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">Firewall &amp; Gateways</strong>
+            <p className="highlight-desc">
               Managed inter-VLAN blocking policies in OPNsense to prevent IoT or
               Guest clients from pinging or reaching management networks.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>Physical VLAN trunking</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">Physical VLAN trunking</strong>
+            <p className="highlight-desc">
               Configured Cisco Switch interfaces with trunk encapsulation,
               matching native VLAN commands on uplink interfaces.
             </p>

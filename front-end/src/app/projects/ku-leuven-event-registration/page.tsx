@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 };
 
 const screenshots = [
-  { src: "/s1.png", title: "Login Interface" },
-  { src: "/s2.png", title: "Admin Dashboard" },
-  { src: "/s3.png", title: "User view registration" },
   { src: "/s4.png", title: "Registration Chatbot" },
+  { src: "/s2.png", title: "Admin Dashboard" },
+  { src: "/s3.png", title: "User View Registration" },
   { src: "/s5.png", title: "QR Code Scanner" },
+  { src: "/s1.png", title: "Login Interface" },
 ] as const;
 
 export default function KuLeuvenEventRegistration() {
@@ -31,7 +31,7 @@ export default function KuLeuvenEventRegistration() {
         className="section-title"
         style={{ margin: "10px 0 5px 0", color: "var(--heading-color)" }}
       >
-        KU Leuven Event Registration & Attendance Management System
+        KU Leuven Event Registration &amp; Attendance Management System
       </h1>
       <p
         style={{
@@ -45,6 +45,7 @@ export default function KuLeuvenEventRegistration() {
       </p>
 
       <div
+        className="prose-measure"
         style={{
           color: "var(--text-main)",
           fontSize: "1.05rem",
@@ -77,21 +78,20 @@ export default function KuLeuvenEventRegistration() {
         <h2
           style={{
             fontSize: "1.5rem",
-            marginBottom: "10px",
+            marginBottom: "8px",
             color: "var(--heading-color)",
           }}
         >
-          System Screenshots
+          Screenshots
         </h2>
         <p
           style={{
             color: "var(--text-muted)",
-            fontSize: "0.9rem",
-            marginBottom: "15px",
+            fontSize: "0.92rem",
+            marginBottom: "12px",
           }}
         >
-          Click on any slide to open the fullscreen lightbox viewer and browse
-          the system interfaces:
+          Select any screenshot to open the fullscreen viewer.
         </p>
 
         <ScreenshotGallery screenshots={screenshots} />
@@ -99,106 +99,45 @@ export default function KuLeuvenEventRegistration() {
 
       <div
         style={{
-          marginTop: "40px",
+          marginTop: "44px",
           borderTop: "1px solid var(--border-color)",
           paddingTop: "30px",
         }}
       >
-        <h3 style={{ marginBottom: "15px", color: "var(--heading-color)" }}>
-          Technical Highlights & Features
+        <h3 style={{ marginBottom: "22px", color: "var(--heading-color)" }}>
+          Technical Highlights &amp; Features
         </h3>
-        <ul
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "15px",
-            padding: 0,
-          }}
-        >
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>
+        <ul className="highlights-grid">
+          <li className="highlight-item">
+            <strong className="highlight-title">
               Conversational Chat Form
             </strong>
-            <p
-              style={{
-                fontSize: "0.9rem",
-                color: "var(--text-muted)",
-                marginTop: "5px",
-              }}
-            >
+            <p className="highlight-desc">
               Replaced static registration inputs with a dynamic conversational
               UI. Enforces a 10-minute timeout reservation window.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">
               Secure QR Code Generator
             </strong>
-            <p
-              style={{
-                fontSize: "0.9rem",
-                color: "var(--text-muted)",
-                marginTop: "5px",
-              }}
-            >
+            <p className="highlight-desc">
               Leveraged Java ZXing libraries and mail-send profiles to construct
               encrypted token QR attachments in automated HTML emails.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">
               In-Browser Camera Scanning
             </strong>
-            <p
-              style={{
-                fontSize: "0.9rem",
-                color: "var(--text-muted)",
-                marginTop: "5px",
-              }}
-            >
+            <p className="highlight-desc">
               Integrated camera readers with custom audio chime feedback and
               duplicate-scan protection to enable smooth reception operations.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>
-              Security & Imports
-            </strong>
-            <p
-              style={{
-                fontSize: "0.9rem",
-                color: "var(--text-muted)",
-                marginTop: "5px",
-              }}
-            >
+          <li className="highlight-item">
+            <strong className="highlight-title">Security &amp; Imports</strong>
+            <p className="highlight-desc">
               Configured JWT stateless route policies in Spring Security, XML
               parser uploads using Jackson XmlMapper, and PostgreSQL databases.
             </p>

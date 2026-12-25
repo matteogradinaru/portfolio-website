@@ -19,8 +19,11 @@ export default function AdvancedEnterpriseRouting() {
         </Link>
       </div>
 
-      <h1 className="section-title" style={{ margin: "10px 0 5px 0", color: "var(--heading-color)" }}>
-        Advanced Enterprise Routing & MPLS Backbone
+      <h1
+        className="section-title"
+        style={{ margin: "10px 0 5px 0", color: "var(--heading-color)" }}
+      >
+        Advanced Enterprise Routing &amp; MPLS Backbone
       </h1>
       <p
         style={{
@@ -30,7 +33,7 @@ export default function AdvancedEnterpriseRouting() {
           marginBottom: "15px",
         }}
       >
-        Advanced Networking & Security Specialization Project
+        Advanced Networking &amp; Security Specialization Project
       </p>
 
       <div
@@ -59,85 +62,65 @@ export default function AdvancedEnterpriseRouting() {
       </div>
 
       <div style={{ margin: "40px 0" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "10px", color: "var(--heading-color)" }}>
-          Interactive Network Topology Explorer
+        <h2
+          style={{
+            fontSize: "1.5rem",
+            marginBottom: "8px",
+            color: "var(--heading-color)",
+          }}
+        >
+          Network Topology
         </h2>
-        <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", marginBottom: "15px" }}>
-          Filter by layer (IS-IS, BGP, VRF, etc.) and click on the network
-          routers to view their live interface IPs and routing configuration
-          flags. Use Ctrl + scroll to zoom.
+        <p
+          style={{
+            color: "var(--text-muted)",
+            fontSize: "0.92rem",
+            marginBottom: "12px",
+          }}
+        >
+          Filter by protocol or select a router to inspect interfaces and
+          configuration. Ctrl + scroll to zoom.
         </p>
         <NetworkExplorer />
       </div>
 
       <div
         style={{
-          marginTop: "40px",
+          marginTop: "44px",
           borderTop: "1px solid var(--border-color)",
           paddingTop: "30px",
         }}
       >
-        <h3 style={{ marginBottom: "15px", color: "var(--heading-color)" }}>Technical Highlights & Skills</h3>
-        <ul
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "15px",
-            padding: 0,
-          }}
-        >
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>IGP Core (IS-IS)</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+        <h3 style={{ marginBottom: "22px", color: "var(--heading-color)" }}>
+          Technical Highlights &amp; Skills
+        </h3>
+        <ul className="highlights-grid">
+          <li className="highlight-item">
+            <strong className="highlight-title">IGP Core (IS-IS)</strong>
+            <p className="highlight-desc">
               Configured IS-IS L1/L2 routing with loopback interfaces as Net
               Entities and adjusted metrics for path preference.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>MPLS / LDP</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">MPLS / LDP</strong>
+            <p className="highlight-desc">
               Activated Label Distribution Protocol (LDP) across the backbone,
               mapping loopbacks for label propagation.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>MP-BGP & VPNv4</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">MP-BGP &amp; VPNv4</strong>
+            <p className="highlight-desc">
               Peer-to-peer BGP sessions for exchanging VPNv4 routes with target
-              communities (Route Distinguishers & Route Targets).
+              communities (Route Distinguishers &amp; Route Targets).
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>CE-to-CE Security (IPsec)</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">
+              CE-to-CE Security (IPsec)
+            </strong>
+            <p className="highlight-desc">
               Created a secure virtual tunnel over the untrusted carrier,
               utilizing IKEv2 profiles and strong cryptographic proposals.
             </p>

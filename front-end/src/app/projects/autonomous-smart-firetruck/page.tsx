@@ -23,7 +23,7 @@ export default function AutonomousSmartFiretruck() {
         className="section-title"
         style={{ margin: "10px 0 5px 0", color: "var(--heading-color)" }}
       >
-        Autonomous Smart Firetruck & Real-Time IoT Dashboard
+        Autonomous Smart Firetruck &amp; Real-Time IoT Dashboard
       </h1>
       <p
         style={{
@@ -33,10 +33,11 @@ export default function AutonomousSmartFiretruck() {
           marginBottom: "15px",
         }}
       >
-        IoT, Robotics & Infrastructure Integration Project
+        IoT, Robotics &amp; Infrastructure Integration Project
       </p>
 
       <div
+        className="prose-measure"
         style={{
           color: "var(--text-main)",
           fontSize: "1.05rem",
@@ -51,7 +52,7 @@ export default function AutonomousSmartFiretruck() {
           motor-pump system to extinguish target fires.
         </p>
         <p>
-          As the Integration & DevOps Engineer, I designed the system's
+          As the Integration &amp; DevOps Engineer, I designed the system&apos;s
           infrastructure. I connected the hardware sensors to the backend by
           writing WebSocket STOMP clients, streaming live metrics (such as flame
           status and water tank levels) to the web dashboard. For deployment, I
@@ -62,90 +63,70 @@ export default function AutonomousSmartFiretruck() {
       </div>
 
       <div style={{ margin: "40px 0" }}>
-        <h2 style={{ fontSize: "1.5rem", marginBottom: "10px", color: "var(--heading-color)" }}>
-          Deployment & Pipeline Topology Explorer
+        <h2
+          style={{
+            fontSize: "1.5rem",
+            marginBottom: "8px",
+            color: "var(--heading-color)",
+          }}
+        >
+          Deployment &amp; Pipeline Topology
         </h2>
-        <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", marginBottom: "15px" }}>
-          Interactive map of the software delivery pipeline and OKD routing.
-          Click on the nodes to see deployment configurations, yaml specs, and
-          firmware codes.
+        <p
+          style={{
+            color: "var(--text-muted)",
+            fontSize: "0.92rem",
+            marginBottom: "12px",
+          }}
+        >
+          Select any node to inspect CI/CD triggers, OKD manifests, and ESP32
+          telemetry payloads.
         </p>
         <FiretruckExplorer />
       </div>
 
       <div
         style={{
-          marginTop: "40px",
+          marginTop: "44px",
           borderTop: "1px solid var(--border-color)",
           paddingTop: "30px",
         }}
       >
-        <h3 style={{ marginBottom: "15px", color: "var(--heading-color)" }}>
-          Infrastructure & Integration Details
+        <h3 style={{ marginBottom: "22px", color: "var(--heading-color)" }}>
+          Infrastructure &amp; Integration Details
         </h3>
-        <ul
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "15px",
-            padding: 0,
-          }}
-        >
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>Container Orchestration (OKD)</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+        <ul className="highlights-grid">
+          <li className="highlight-item">
+            <strong className="highlight-title">
+              Container Orchestration (OKD)
+            </strong>
+            <p className="highlight-desc">
               Configured namespaces, deployment pods with replicas, services,
               and route resources to route ingress traffic to the React and
               Spring Boot servers.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>Automated CI/CD</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">Automated CI/CD</strong>
+            <p className="highlight-desc">
               Built multi-stage workflows in GitHub Actions to compile packages,
               trigger tests, build Docker containers, and issue commands to the
               cluster API.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>WebSocket Telemetry</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">WebSocket Telemetry</strong>
+            <p className="highlight-desc">
               Wrote firmware WebSocket libraries on ESP32 to push telemetry
               payloads containing device IDs, water capacity percentages, and
               status alerts.
             </p>
           </li>
-          <li
-            className="static-card"
-            style={{
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 0,
-            }}
-          >
-            <strong style={{ color: "var(--heading-color)" }}>Reliability & Fallbacks</strong>
-            <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", marginTop: "5px" }}>
+          <li className="highlight-item">
+            <strong className="highlight-title">
+              Reliability &amp; Fallbacks
+            </strong>
+            <p className="highlight-desc">
               Configured persistent heartbeats on the hardware client. If no
               signal is received by the broker within 30 seconds, it triggers an
               offline warning on the dashboard.
